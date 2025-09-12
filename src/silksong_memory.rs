@@ -419,6 +419,7 @@ declare_pointers!(PlayerDataPointers {
     has_brolly: UnityPointer<3> = pdp("hasBrolly"),
     defeated_song_golem: UnityPointer<3> = pdp("defeatedSongGolem"),
     bell_shrine_greymoor: UnityPointer<3> = pdp("bellShrineGreymoor"),
+    greymoor_04_battle_completed: UnityPointer<3> = pdp("greymoor_04_battleCompleted"),
     defeated_vampire_gnat_boss: UnityPointer<3> = pdp("defeatedVampireGnatBoss"),
     encountered_sister_splinter: UnityPointer<3> = pdp("encounteredSplinterQueen"),
     defeated_sister_splinter: UnityPointer<3> = pdp("defeatedSplinterQueen"),

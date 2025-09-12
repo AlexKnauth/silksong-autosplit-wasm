@@ -240,6 +240,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Greymoor Bell Shrine
     GreymoorBell,
+    /// Greymoor Halfway Arena (Mini Boss)
+    ///
+    /// Splits when completing the Arena to the left of Halfway Home in Greymoor
+    GreymoorHalfwayArena,
     /// Moorwing (Boss)
     ///
     /// Splits when killing Moorwing
@@ -3009,6 +3013,10 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::GreymoorBell => {
             should_split(mem.deref(&pd.bell_shrine_greymoor).unwrap_or_default())
         }
+        Split::GreymoorHalfwayArena => should_split(
+            mem.deref(&pd.greymoor_04_battle_completed)
+                .unwrap_or_default(),
+        ),
         Split::Moorwing => should_split(
             mem.deref(&pd.defeated_vampire_gnat_boss)
                 .unwrap_or_default(),
