@@ -1361,6 +1361,10 @@ pub enum Split {
     // endregion: Ventricas
 
     // region: Boatbug / Submarine
+    /// Boatbug Travel (Transition)
+    ///
+    /// Splits when traveling to another island using Boatbug
+    BoatbugTrans,
     /// Submarine Travel (Transition)
     ///
     /// Splits when traveling to another island using the Submarine
@@ -2555,6 +2559,12 @@ pub fn transition_splits(
         // endregion: Ventrica
 
         // region: Boatbug / Submarine
+        Split::BoatbugTrans => {
+            let gate = mem.read_string(&gm.entry_gate_name).unwrap_or_default();
+            should_split(
+                (gate == "door_arriveAtBay" || gate == "door_arriveByBoat") && ss.changed(),
+            )
+        }
         Split::SubmarineTrans => should_split(scenes.changed_from(&CINEMATIC_SUBMARINE_TRAVEL)),
         // endregion: Boatbug / Submarine
 
