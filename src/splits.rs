@@ -10,8 +10,9 @@ use crate::{
     silksong_memory::{
         get_at_bench, get_health, get_heart_pieces, get_is_maggoted, get_max_health_base,
         get_respawn_scene, get_silk_max, get_silk_spool_parts, is_discontinuity_scene, is_menu,
-        starts_with_any, Env, SceneStore, CINEMATIC_STAG_TRAVEL, DEATH_RESPAWN_MARKER_INIT,
-        GAME_STATE_PLAYING, MENU_TITLE, NON_MENU_GAME_STATES, OPENING_SCENES,
+        starts_with_any, Env, SceneStore, CINEMATIC_STAG_TRAVEL, CINEMATIC_SUBMARINE_TRAVEL,
+        DEATH_RESPAWN_MARKER_INIT, GAME_STATE_PLAYING, MENU_TITLE, NON_MENU_GAME_STATES,
+        OPENING_SCENES,
     },
     store::Store,
     timer::{reached_up_to_split, should_split, SplitterAction},
@@ -1359,6 +1360,13 @@ pub enum Split {
     VentricaTrans,
     // endregion: Ventricas
 
+    // region: Boatbug / Submarine
+    /// Submarine Travel (Transition)
+    ///
+    /// Splits when traveling to another island using the Submarine
+    SubmarineTrans,
+    // endregion: Boatbug / Submarine
+
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
     ///
@@ -2545,6 +2553,10 @@ pub fn transition_splits(
             should_split(gate == "door_tubeEnter" && ss.changed())
         }
         // endregion: Ventrica
+
+        // region: Boatbug / Submarine
+        Split::SubmarineTrans => should_split(scenes.changed_from(&CINEMATIC_SUBMARINE_TRAVEL)),
+        // endregion: Boatbug / Submarine
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),

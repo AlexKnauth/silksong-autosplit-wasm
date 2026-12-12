@@ -34,7 +34,12 @@ pub static DEATH_RESPAWN_MARKER_INIT: &str = "Death Respawn Marker Init";
 // static NON_PLAY_SCENES: [&str; 5] = [PRE_MENU_INTRO, MENU_TITLE, QUIT_TO_MENU, OPENING_SEQUENCE, PERMA_DEATH];
 
 pub const CINEMATIC_STAG_TRAVEL: &str = "Cinematic_Stag_travel";
-static DISCONTINUITY_SCENE_NAMES: [&str; 2] = ["Demo Start", CINEMATIC_STAG_TRAVEL];
+pub const CINEMATIC_SUBMARINE_TRAVEL: &str = "Cinematic_Submarine_travel";
+static DISCONTINUITY_SCENE_NAMES: [&str; 3] = [
+    "Demo Start",
+    CINEMATIC_STAG_TRAVEL,
+    CINEMATIC_SUBMARINE_TRAVEL,
+];
 
 static BAD_SCENE_NAMES: [&str; 11] = [
     "Untagged",
