@@ -1145,6 +1145,14 @@ pub enum Split {
     ///
     /// Splits when leaving the room after obtaining Sylphsong
     SylphsongTrans,
+    /// Seafarer Crest (Crest)
+    ///
+    /// Splits when the Seafarer Crest is unlocked
+    SeafarerCrest,
+    /// Seafarer Crest Evolution (Upgrade)
+    ///
+    /// Splits when the Seafarer Crest is evolved
+    SeafarerCrestEvolution,
     // endregion: Crests
 
     // region: FleaSpecific
@@ -3132,6 +3140,14 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         }
         Split::Sylphsong => {
             should_split(mem.deref(&pd.has_bound_crest_upgrader).unwrap_or_default())
+        }
+        Split::SeafarerCrest => {
+            let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();
+            should_split(crest == "Seafarer")
+        }
+        Split::SeafarerCrestEvolution => {
+            let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();
+            should_split(crest == "Seafarer_v2")
         }
         // endregion: Crests
 
