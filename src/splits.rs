@@ -1150,6 +1150,10 @@ pub enum Split {
     ///
     /// Splits when the Seafarer Crest is unlocked
     SeafarerCrest,
+    /// Seafarer Crest (Transition)
+    ///
+    /// Splits when leaving the room with the Seafarer Crest unlocked
+    SeafarerCrestTrans,
     /// Seafarer Crest Evolution (Upgrade)
     ///
     /// Splits when the Seafarer Crest is evolved
@@ -2544,6 +2548,9 @@ pub fn transition_splits(
         }
         Split::SylphsongTrans => should_split(
             ss.changed() && mem.deref(&pd.has_bound_crest_upgrader).unwrap_or_default(),
+        ),
+        Split::SeafarerCrestTrans => should_split(
+            ss.changed() && mem.deref(&pd.completed_memory_seafarer).unwrap_or_default(),
         ),
         // endregion: Crests
 
