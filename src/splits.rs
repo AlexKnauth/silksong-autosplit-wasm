@@ -10,8 +10,9 @@ use crate::{
     silksong_memory::{
         get_at_bench, get_health, get_heart_pieces, get_is_maggoted, get_max_health_base,
         get_respawn_scene, get_silk_max, get_silk_spool_parts, is_discontinuity_scene, is_menu,
-        starts_with_any, Env, SceneStore, CINEMATIC_STAG_TRAVEL, DEATH_RESPAWN_MARKER_INIT,
-        GAME_STATE_PLAYING, MENU_TITLE, NON_MENU_GAME_STATES, OPENING_SCENES,
+        starts_with_any, Env, SceneStore, CINEMATIC_STAG_TRAVEL, CINEMATIC_SUBMARINE_TRAVEL,
+        DEATH_RESPAWN_MARKER_INIT, GAME_STATE_PLAYING, MENU_TITLE, NON_MENU_GAME_STATES,
+        OPENING_SCENES,
     },
     store::Store,
     timer::{reached_up_to_split, should_split, SplitterAction},
@@ -1145,6 +1146,18 @@ pub enum Split {
     ///
     /// Splits when leaving the room after obtaining Sylphsong
     SylphsongTrans,
+    /// Seafarer Crest (Crest)
+    ///
+    /// Splits when the Seafarer Crest is unlocked
+    SeafarerCrest,
+    /// Seafarer Crest (Transition)
+    ///
+    /// Splits when leaving the room with the Seafarer Crest unlocked
+    SeafarerCrestTrans,
+    /// Seafarer Crest Evolution (Upgrade)
+    ///
+    /// Splits when the Seafarer Crest is evolved
+    SeafarerCrestEvo,
     // endregion: Crests
 
     // region: FleaSpecific
@@ -1350,6 +1363,17 @@ pub enum Split {
     /// Splits when traveling to another room using the Ventrica system
     VentricaTrans,
     // endregion: Ventricas
+
+    // region: Boatbug / Submarine
+    /// Boatbug Travel (Transition)
+    ///
+    /// Splits when traveling to another island using Boatbug
+    BoatbugTrans,
+    /// Submarine Travel (Transition)
+    ///
+    /// Splits when traveling to another island using the Submarine
+    SubmarineTrans,
+    // endregion: Boatbug / Submarine
 
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
@@ -2525,6 +2549,9 @@ pub fn transition_splits(
         Split::SylphsongTrans => should_split(
             ss.changed() && mem.deref(&pd.has_bound_crest_upgrader).unwrap_or_default(),
         ),
+        Split::SeafarerCrestTrans => should_split(
+            ss.changed() && mem.deref(&pd.completed_memory_seafarer).unwrap_or_default(),
+        ),
         // endregion: Crests
 
         // region: Bellways
@@ -2537,6 +2564,16 @@ pub fn transition_splits(
             should_split(gate == "door_tubeEnter" && ss.changed())
         }
         // endregion: Ventrica
+
+        // region: Boatbug / Submarine
+        Split::BoatbugTrans => {
+            let gate = mem.read_string(&gm.entry_gate_name).unwrap_or_default();
+            should_split(
+                (gate == "door_arriveAtBay" || gate == "door_arriveByBoat") && ss.changed(),
+            )
+        }
+        Split::SubmarineTrans => should_split(scenes.changed_from(&CINEMATIC_SUBMARINE_TRAVEL)),
+        // endregion: Boatbug / Submarine
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),
@@ -3132,6 +3169,13 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         }
         Split::Sylphsong => {
             should_split(mem.deref(&pd.has_bound_crest_upgrader).unwrap_or_default())
+        }
+        Split::SeafarerCrest => {
+            should_split(mem.deref(&pd.completed_memory_seafarer).unwrap_or_default())
+        }
+        Split::SeafarerCrestEvo => {
+            let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();
+            should_split(crest == "Seafarer_v2")
         }
         // endregion: Crests
 
