@@ -1153,7 +1153,7 @@ pub enum Split {
     /// Seafarer Crest Evolution (Upgrade)
     ///
     /// Splits when the Seafarer Crest is evolved
-    SeafarerCrestEvolution,
+    SeafarerCrestEvo,
     // endregion: Crests
 
     // region: FleaSpecific
@@ -3167,7 +3167,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();
             should_split(crest == "Seafarer")
         }
-        Split::SeafarerCrestEvolution => {
+        Split::SeafarerCrestEvo => {
             let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();
             should_split(crest == "Seafarer_v2")
         }
