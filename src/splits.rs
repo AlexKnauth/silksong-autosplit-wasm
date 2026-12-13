@@ -3164,8 +3164,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.has_bound_crest_upgrader).unwrap_or_default())
         }
         Split::SeafarerCrest => {
-            let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();
-            should_split(crest == "Seafarer")
+            should_split(mem.deref(&pd.completed_memory_seafarer).unwrap_or_default())
         }
         Split::SeafarerCrestEvo => {
             let crest = mem.read_string(&pd.current_crest_id).unwrap_or_default();

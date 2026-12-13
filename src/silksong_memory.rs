@@ -460,6 +460,7 @@ declare_pointers!(PlayerDataPointers {
     belltown_doctor_cured_curse: UnityPointer<3> = pdp("BelltownDoctorCuredCurse"),
     belltown_doctor_convo: UnityPointer<3> = pdp("BelltownDoctorConvo"),
     completed_memory_shaman: UnityPointer<3> = pdp("completedMemory_shaman"),
+    completed_memory_seafarer: UnityPointer<3> = pdp("completedMemory_seafarer"),
     has_bound_crest_upgrader: UnityPointer<3> = pdp("HasBoundCrestUpgrader"),
     current_crest_id: UnityPointer<3> = pdp("CurrentCrestID"),
     unlocked_extra_blue_slot: UnityPointer<3> = pdp("UnlockedExtraBlueSlot"),
