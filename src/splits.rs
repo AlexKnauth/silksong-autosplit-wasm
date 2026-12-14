@@ -1382,8 +1382,12 @@ pub enum Split {
     // region: Gamorga
     /// Enter Research Basement (Transition)
     ///
-    /// Splits when entering the basement unlocked by the researcher's key
+    /// Splits when enteringR the basement unlocked by the researcher's key
     EnterResearchBasement,
+    /// Plasmalax Encountered (Boss)
+    ///
+    /// Splits when encountering Plasmalax
+    PlasmalaxEncountered,
     // endregion: Gamorga
 
     // region: ShakraEncounters
@@ -3351,6 +3355,12 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.unlocked_bay_submersible).unwrap_or_default())
         }
         // endregion: Boatbug / Submarine
+
+        // region: Gamorga
+        Split::PlasmalaxEncountered => {
+            should_split(mem.deref(&pd.blue_whale_encountered).unwrap_or_default())
+        }
+        // endregion: Gamorga
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {

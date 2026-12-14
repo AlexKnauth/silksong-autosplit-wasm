@@ -449,6 +449,7 @@ declare_pointers!(PlayerDataPointers {
     has_melody_architect: UnityPointer<3> = pdp("HasMelodyArchitect"),
     unlocked_melody_lift: UnityPointer<3> = pdp("UnlockedMelodyLift"),
     unlocked_bay_submersible: UnityPointer<3> = pdp("UnlockedBaySubmersible"),
+    blue_whale_encountered: UnityPointer<3> = pdp("blueWhale_encountered"),
     nail_upgrades: UnityPointer<3> = pdp("nailUpgrades"),
     silk_max: UnityPointer<3> = pdp("silkMax"),
     silk_spool_parts: UnityPointer<3> = pdp("silkSpoolParts"),
