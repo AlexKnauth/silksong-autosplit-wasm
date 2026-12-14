@@ -1378,11 +1378,11 @@ pub enum Split {
     /// Splits when hitting the lever to unlock the submarine at Gamorga
     UnlockSubmarine,
     // endregion: Boatbug / Submarine
-    
+
     // region: Gamorga
     /// Enter Research Basement (Transition)
     ///
-    /// Splits when enteringR the basement unlocked by the researcher's key
+    /// Splits when entering the basement unlocked by the researcher's key
     EnterResearchBasement,
     /// Plasmalax Encountered (Boss)
     ///
