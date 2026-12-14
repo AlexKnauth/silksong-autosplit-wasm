@@ -2084,6 +2084,10 @@ pub enum Split {
     ///
     /// Splits when player picks up the Seeker's Soul
     SeekersSoul,
+    /// Lodestone (Collectable)
+    ///
+    /// Splits when player picks up the Lodestone
+    Lodestone,
     // endregion: Collectables
 }
 
@@ -3787,6 +3791,9 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             collectable_present_split(e, store, &utf16!("Snare Soul Bell Hermit"))
         }
         Split::SeekersSoul => collectable_present_split(e, store, &utf16!("Snare Soul Swamp Bug")),
+        Split::Lodestone => {
+            should_split(mem.deref(&pd.collected_pirate_lodestone).unwrap_or_default())
+        }
         // endregion: Collectables
 
         // else
