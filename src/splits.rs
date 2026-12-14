@@ -1424,6 +1424,10 @@ pub enum Split {
     // endregion: Dauntilus
 
     // region: Pharloom Bay
+    /// Enter Pharloom Bay (Transition)
+    ///
+    /// Splits when entering Pharloom Bay
+    EnterPharloomBay,
     /// Enter Upper Pharloom Bay (Transition)
     ///
     /// Splits when entering through the Pale Lake Craftmetal shortcut
@@ -2654,6 +2658,7 @@ pub fn transition_splits(
         // endregion: Dauntilus
 
         // region: Pharloom Bay
+        Split::EnterPharloomBay => should_split(scenes.changed_to(&"Bay_01")),
         Split::EnterUpperPharloomBay => {
             should_split(scenes.old == "Aqueduct_05" && scenes.current == "Bay_05")
         }
