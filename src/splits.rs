@@ -1378,6 +1378,13 @@ pub enum Split {
     /// Splits when hitting the lever to unlock the submarine at Gamorga
     UnlockSubmarine,
     // endregion: Boatbug / Submarine
+    
+    // region: Gamorga
+    /// Enter Research Basement (Transition)
+    ///
+    /// Splits when entering the basement unlocked by the researcher's key
+    EnterResearchBasement,
+    // endregion: Gamorga
 
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
@@ -2578,6 +2585,12 @@ pub fn transition_splits(
         }
         Split::SubmarineTrans => should_split(scenes.changed_from(&CINEMATIC_SUBMARINE_TRAVEL)),
         // endregion: Boatbug / Submarine
+
+        // region: Gamorga
+        Split::EnterResearchBasement => {
+            should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Basement")
+        }
+        // endregion: Gamorga
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),
