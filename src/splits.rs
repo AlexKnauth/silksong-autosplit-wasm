@@ -1408,6 +1408,13 @@ pub enum Split {
     AbershamTheInsatiableMenu,
     // endregion: The Pillars
 
+    // region: MiscUndersea
+    /// Enter Dauntilus (Transition)
+    ///
+    /// Splits when entering the Dauntilus
+    EnterDauntilus,
+    // endregion: MiscUndersea
+
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
     ///
@@ -2621,6 +2628,12 @@ pub fn transition_splits(
             should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Basement")
         }
         // endregion: Gamorga
+
+        // region: MiscUndersea
+        Split::EnterDauntilus => {
+            should_split(scenes.old == "Bay_Armada" && scenes.current == "Bay_Ship_01")
+        }
+        // endregion: MiscUndersea
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),
