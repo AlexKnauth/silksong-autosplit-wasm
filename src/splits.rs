@@ -1423,6 +1423,13 @@ pub enum Split {
     DauntilusEscape,
     // endregion: Dauntilus
 
+    // region: Pharloom Bay
+    /// Enter Upper Pharloom Bay (Transition)
+    ///
+    /// Splits when entering through the Pale Lake Craftmetal shortcut
+    EnterUpperPharloomBay,
+    // endregion: Pharloom Bay
+
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
     ///
@@ -2645,6 +2652,12 @@ pub fn transition_splits(
             should_split(scenes.old == "Bay_Ship_03" && scenes.current == "Bay_Ship_Escape")
         }
         // endregion: Dauntilus
+
+        // region: Pharloom Bay
+        Split::EnterUpperPharloomBay => {
+            should_split(scenes.old == "Aqueduct_05" && scenes.current == "Bay_05")
+        }
+        // endregion: Pharloom Bay
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),
