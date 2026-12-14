@@ -3791,9 +3791,10 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             collectable_present_split(e, store, &utf16!("Snare Soul Bell Hermit"))
         }
         Split::SeekersSoul => collectable_present_split(e, store, &utf16!("Snare Soul Swamp Bug")),
-        Split::Lodestone => {
-            should_split(mem.deref(&pd.collected_pirate_lodestone).unwrap_or_default())
-        }
+        Split::Lodestone => should_split(
+            mem.deref(&pd.collected_pirate_lodestone)
+                .unwrap_or_default(),
+        ),
         // endregion: Collectables
 
         // else
