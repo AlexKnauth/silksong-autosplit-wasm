@@ -1397,6 +1397,13 @@ pub enum Split {
     CaptainBluebloodEncountered,
     // endregion: Hatchery Rock
 
+    // region: The Pillars
+    /// Abersham the Insatiable (Boss)
+    ///
+    /// Splits when defeating Abersham the Insatiable at The Pillars
+    AbershamTheInsatiable,
+    // endregion: The Pillars
+
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
     ///
@@ -3375,6 +3382,12 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
                 .unwrap_or_default(),
         ),
         // endregion: Hatchery Rock
+
+        // region: The Pillars
+        Split::AbershamTheInsatiable => {
+            should_split(mem.deref(&pd.defeated_bay_gull).unwrap_or_default())
+        }
+        // endregion: The Pillars
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
