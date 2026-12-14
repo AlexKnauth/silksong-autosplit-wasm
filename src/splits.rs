@@ -1402,6 +1402,10 @@ pub enum Split {
     ///
     /// Splits when defeating Abersham the Insatiable at The Pillars
     AbershamTheInsatiable,
+    /// Abersham the Insatiable (Menu)
+    ///
+    /// Splits on the main menu after defeating Abersham the Insatiable
+    AbershamTheInsatiableMenu,
     // endregion: The Pillars
 
     // region: ShakraEncounters
@@ -2105,6 +2109,14 @@ pub fn menu_splits(
                 .is_some_and(|m| m.current),
         ),
         // endregion: ThreefoldMelody
+
+        // region: The Pillars
+        Split::AbershamTheInsatiableMenu => should_split(
+            store
+                .get_bool_pair("defeated_bay_gull")
+                .is_some_and(|m| m.current),
+        ),
+        // endregion: The Pillars
 
         // else
         _ => should_split(false),
@@ -3386,6 +3398,14 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         // region: The Pillars
         Split::AbershamTheInsatiable => {
             should_split(mem.deref(&pd.defeated_bay_gull).unwrap_or_default())
+        }
+        Split::AbershamTheInsatiableMenu => {
+            store.get_bool_pair_bang(
+                "defeated_bay_gull",
+                &|e| e?.mem.deref(&e?.pd.defeated_bay_gull).ok(),
+                Some(e),
+            );
+            should_split(false)
         }
         // endregion: The Pillars
 
