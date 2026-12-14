@@ -1373,6 +1373,10 @@ pub enum Split {
     ///
     /// Splits when traveling to another island using the Submarine
     SubmarineTrans,
+    /// Unlock Submarine (Event)
+    ///
+    /// Splits when hitting the lever to unlock the submarine at Gamorga
+    UnlockSubmarine,
     // endregion: Boatbug / Submarine
 
     // region: ShakraEncounters
@@ -3328,6 +3332,12 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.unlocked_arborium_tube).unwrap_or_default())
         }
         // endregion: Ventricas
+
+        // region: Boatbug / Submarine
+        Split::UnlockSubmarine => {
+            should_split(mem.deref(&pd.unlocked_bay_submersible).unwrap_or_default())
+        }
+        // endregion: Boatbug / Submarine
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
