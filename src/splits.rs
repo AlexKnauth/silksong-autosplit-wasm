@@ -1417,6 +1417,10 @@ pub enum Split {
     ///
     /// Splits when destroying the Dauntilus engine / starting the escape sequence
     DestroyedDauntilusEngine,
+    /// Dauntilus Escape (Transition)
+    ///
+    /// Splits after escaping the Dauntilus
+    DauntilusEscape,
     // endregion: Dauntilus
 
     // region: ShakraEncounters
@@ -2636,6 +2640,9 @@ pub fn transition_splits(
         // region: Dauntilus
         Split::EnterDauntilus => {
             should_split(scenes.old == "Bay_Armada" && scenes.current == "Bay_Ship_01")
+        }
+        Split::DauntilusEscape => {
+            should_split(scenes.old == "Bay_Ship_03" && scenes.current == "Bay_Ship_Escape")
         }
         // endregion: Dauntilus
 
