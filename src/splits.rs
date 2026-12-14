@@ -1408,12 +1408,16 @@ pub enum Split {
     AbershamTheInsatiableMenu,
     // endregion: The Pillars
 
-    // region: MiscUndersea
+    // region: Dauntilus
     /// Enter Dauntilus (Transition)
     ///
     /// Splits when entering the Dauntilus
     EnterDauntilus,
-    // endregion: MiscUndersea
+    /// Destroyed Dauntilus Engine (Event)
+    ///
+    /// Splits when destroying the Dauntilus engine / starting the escape sequence
+    DestroyedDauntilusEngine,
+    // endregion: Dauntilus
 
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
@@ -2629,11 +2633,11 @@ pub fn transition_splits(
         }
         // endregion: Gamorga
 
-        // region: MiscUndersea
+        // region: Dauntilus
         Split::EnterDauntilus => {
             should_split(scenes.old == "Bay_Armada" && scenes.current == "Bay_Ship_01")
         }
-        // endregion: MiscUndersea
+        // endregion: Dauntilus
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),
@@ -3421,6 +3425,13 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(false)
         }
         // endregion: The Pillars
+
+        // region: Dauntilus
+        Split::DestroyedDauntilusEngine => should_split(
+            mem.deref(&pd.destroyed_bay_galleon_engine)
+                .unwrap_or_default(),
+        ),
+        // endregion: Dauntilus
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
