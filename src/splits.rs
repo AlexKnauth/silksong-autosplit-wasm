@@ -1390,6 +1390,13 @@ pub enum Split {
     PlasmalaxEncountered,
     // endregion: Gamorga
 
+    // region: Hatchery Rock
+    /// Captain Blueblood Encountered (Boss)
+    ///
+    /// Splits when encountering Captain Blueblood at Hatchery Rock
+    CaptainBluebloodEncountered,
+    // endregion: Hatchery Rock
+
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
     ///
@@ -3361,6 +3368,13 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.blue_whale_encountered).unwrap_or_default())
         }
         // endregion: Gamorga
+
+        // region: Hatchery Rock
+        Split::CaptainBluebloodEncountered => should_split(
+            mem.deref(&pd.bay_pirate_boss_final_encountered)
+                .unwrap_or_default(),
+        ),
+        // endregion: Hatchery Rock
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
