@@ -1384,6 +1384,10 @@ pub enum Split {
     ///
     /// Splits when entering the basement unlocked by the researcher's key
     EnterResearchBasement,
+    /// Enter Research Lab (Transition)
+    ///
+    /// Splits when entering the research lab on Gamorga
+    EnterResearchLab,
     /// Plasmalax Encountered (Boss)
     ///
     /// Splits when encountering Plasmalax
@@ -2649,6 +2653,9 @@ pub fn transition_splits(
         // region: Gamorga
         Split::EnterResearchBasement => {
             should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Basement")
+        }
+        Split::EnterResearchLab => {
+            should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Lab")
         }
         // endregion: Gamorga
 
