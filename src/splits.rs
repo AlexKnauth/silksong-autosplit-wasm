@@ -1373,7 +1373,70 @@ pub enum Split {
     ///
     /// Splits when traveling to another island using the Submarine
     SubmarineTrans,
+    /// Unlock Submarine (Event)
+    ///
+    /// Splits when hitting the lever to unlock the submarine at Gamorga
+    UnlockSubmarine,
     // endregion: Boatbug / Submarine
+
+    // region: Gamorga
+    /// Enter Research Basement (Transition)
+    ///
+    /// Splits when entering the basement unlocked by the researcher's key
+    EnterResearchBasement,
+    /// Enter Research Lab (Transition)
+    ///
+    /// Splits when entering the research lab on Gamorga
+    EnterResearchLab,
+    /// Plasmalax Encountered (Boss)
+    ///
+    /// Splits when encountering Plasmalax
+    PlasmalaxEncountered,
+    // endregion: Gamorga
+
+    // region: Hatchery Rock
+    /// Captain Blueblood Encountered (Boss)
+    ///
+    /// Splits when encountering Captain Blueblood at Hatchery Rock
+    CaptainBluebloodEncountered,
+    // endregion: Hatchery Rock
+
+    // region: The Pillars
+    /// Abersham the Insatiable (Boss)
+    ///
+    /// Splits when defeating Abersham the Insatiable at The Pillars
+    AbershamTheInsatiable,
+    /// Abersham the Insatiable (Menu)
+    ///
+    /// Splits on the main menu after defeating Abersham the Insatiable
+    AbershamTheInsatiableMenu,
+    // endregion: The Pillars
+
+    // region: Dauntilus
+    /// Enter Dauntilus (Transition)
+    ///
+    /// Splits when entering the Dauntilus
+    EnterDauntilus,
+    /// Destroyed Dauntilus Engine (Event)
+    ///
+    /// Splits when destroying the Dauntilus engine / starting the escape sequence
+    DestroyedDauntilusEngine,
+    /// Dauntilus Escape (Transition)
+    ///
+    /// Splits after escaping the Dauntilus
+    DauntilusEscape,
+    // endregion: Dauntilus
+
+    // region: Pharloom Bay
+    /// Enter Pharloom Bay (Transition)
+    ///
+    /// Splits when entering Pharloom Bay
+    EnterPharloomBay,
+    /// Enter Upper Pharloom Bay (Transition)
+    ///
+    /// Splits when entering through the Pale Lake Craftmetal shortcut
+    EnterUpperPharloomBay,
+    // endregion: Pharloom Bay
 
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
@@ -2025,6 +2088,10 @@ pub enum Split {
     ///
     /// Splits when player picks up the Seeker's Soul
     SeekersSoul,
+    /// Lodestone (Collectable)
+    ///
+    /// Splits when player picks up the Lodestone
+    Lodestone,
     // endregion: Collectables
 }
 
@@ -2076,6 +2143,14 @@ pub fn menu_splits(
                 .is_some_and(|m| m.current),
         ),
         // endregion: ThreefoldMelody
+
+        // region: The Pillars
+        Split::AbershamTheInsatiableMenu => should_split(
+            store
+                .get_bool_pair("defeated_bay_gull")
+                .is_some_and(|m| m.current),
+        ),
+        // endregion: The Pillars
 
         // else
         _ => should_split(false),
@@ -2574,6 +2649,31 @@ pub fn transition_splits(
         }
         Split::SubmarineTrans => should_split(scenes.changed_from(&CINEMATIC_SUBMARINE_TRAVEL)),
         // endregion: Boatbug / Submarine
+
+        // region: Gamorga
+        Split::EnterResearchBasement => {
+            should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Basement")
+        }
+        Split::EnterResearchLab => {
+            should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Lab")
+        }
+        // endregion: Gamorga
+
+        // region: Dauntilus
+        Split::EnterDauntilus => {
+            should_split(scenes.old == "Bay_Armada" && scenes.current == "Bay_Ship_01")
+        }
+        Split::DauntilusEscape => {
+            should_split(scenes.old == "Bay_Ship_03" && scenes.current == "Bay_Ship_Escape")
+        }
+        // endregion: Dauntilus
+
+        // region: Pharloom Bay
+        Split::EnterPharloomBay => should_split(scenes.changed_to(&"Bay_01")),
+        Split::EnterUpperPharloomBay => {
+            should_split(scenes.old == "Aqueduct_05" && scenes.current == "Bay_05")
+        }
+        // endregion: Pharloom Bay
 
         // region: MiscTE
         Split::EnterBellEater => should_split(scenes.changed_to(&"Bellway_Centipede_Arena")),
@@ -3329,6 +3429,46 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         }
         // endregion: Ventricas
 
+        // region: Boatbug / Submarine
+        Split::UnlockSubmarine => {
+            should_split(mem.deref(&pd.unlocked_bay_submersible).unwrap_or_default())
+        }
+        // endregion: Boatbug / Submarine
+
+        // region: Gamorga
+        Split::PlasmalaxEncountered => {
+            should_split(mem.deref(&pd.blue_whale_encountered).unwrap_or_default())
+        }
+        // endregion: Gamorga
+
+        // region: Hatchery Rock
+        Split::CaptainBluebloodEncountered => should_split(
+            mem.deref(&pd.bay_pirate_boss_final_encountered)
+                .unwrap_or_default(),
+        ),
+        // endregion: Hatchery Rock
+
+        // region: The Pillars
+        Split::AbershamTheInsatiable => {
+            should_split(mem.deref(&pd.defeated_bay_gull).unwrap_or_default())
+        }
+        Split::AbershamTheInsatiableMenu => {
+            store.get_bool_pair_bang(
+                "defeated_bay_gull",
+                &|e| e?.mem.deref(&e?.pd.defeated_bay_gull).ok(),
+                Some(e),
+            );
+            should_split(false)
+        }
+        // endregion: The Pillars
+
+        // region: Dauntilus
+        Split::DestroyedDauntilusEngine => should_split(
+            mem.deref(&pd.destroyed_bay_galleon_engine)
+                .unwrap_or_default(),
+        ),
+        // endregion: Dauntilus
+
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
             should_split(mem.deref(&pd.seen_mapper_bonetown).unwrap_or_default())
@@ -3658,6 +3798,10 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             collectable_present_split(e, store, &utf16!("Snare Soul Bell Hermit"))
         }
         Split::SeekersSoul => collectable_present_split(e, store, &utf16!("Snare Soul Swamp Bug")),
+        Split::Lodestone => should_split(
+            mem.deref(&pd.collected_pirate_lodestone)
+                .unwrap_or_default(),
+        ),
         // endregion: Collectables
 
         // else
