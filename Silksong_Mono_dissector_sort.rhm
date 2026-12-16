@@ -1,0 +1,149 @@
+#lang rhombus/static/and_meta
+
+import:
+  rhombus/runtime_path
+  rhombus/rx open
+  treelist_util open
+
+runtime_path.def Silksong_Mono_dissector_txt:
+  "Silksong-Mono-dissector.TXT"
+
+def Silksong_Mono_dissector_lines:
+  filesystem.read_lines(Silksong_Mono_dissector_txt)
+
+fun sort_field_groups(lines :: List.of(String)) :: List.of(String):
+  let groups: group_fields(lines)
+  let sorted_groups:
+    for List (g: groups):
+      sort_field_group(g)
+  List.append(& sorted_groups)
+
+module test:
+  check:
+    sort_field_groups(
+      [
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+        "\t0 : ala",
+        "\t2 : tu",
+        "\t1 : wan",
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+      ]
+    )
+    ~is [
+      "0 : zero",
+      "1 : one",
+      "2 : two",
+      "\t0 : ala",
+      "\t1 : wan",
+      "\t2 : tu",
+      "0 : zero",
+      "1 : one",
+      "2 : two",
+    ]
+
+fun group_fields(lines :: List.of(String)) :: List.of(List.of(String)):
+  match lines
+  | []: []
+  | [fst, & rst]:
+      let indent: take_whitespace(fst)
+      let values(same, diff):
+        List.splitf(rst, fun (l): is_field(l) && take_whitespace(l) == indent)
+      [[fst, & same], & group_fields(diff)]
+
+module test:
+  check:
+    group_fields(
+      [
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+        "\t0 : ala",
+        "\t2 : tu",
+        "\t1 : wan",
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+      ]
+    )
+    ~is [
+      [
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+      ],
+      [
+        "\t0 : ala",
+        "\t2 : tu",
+        "\t1 : wan",
+      ],
+      [
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+      ],
+    ]
+
+fun sort_field_group(g :: List.of(String)) :: List.of(String):
+  List.sort(g, is_field_less)
+
+fun is_field_less(a :: String, b :: String) :: Boolean:
+  field_offset(a) < field_offset(b)
+
+fun field_offset(l :: String) :: Int:
+  let rx'[space]*($x: [xdigit]{1..=4})" : "any*': l
+  String.to_number(x, ~radix: 16)
+
+module test:
+  check: field_offset("\t2 : tu") ~is 2
+
+module test:
+  check:
+    sort_field_group(
+      [
+        "0 : zero",
+        "2 : two",
+        "1 : one",
+      ]
+    )
+    ~is [
+      "0 : zero",
+      "1 : one",
+      "2 : two",
+    ]
+
+fun is_field(l :: String) :: Boolean:
+  rx'[space]*[xdigit]{1..=4}" : "any*'.is_match(l)
+
+module test:
+  check: is_field("0 : zero") ~is #true
+  check: is_field("\t\t\tstatic fields") ~is #false
+
+fun take_whitespace(l :: String) :: String:
+  String.from_list(
+    for List (c: l):
+      break_when !c.is_whitespace()
+      c,
+  )
+
+module test:
+  check: take_whitespace("a") ~is ""
+  check: take_whitespace(" a") ~is " "
+  check: take_whitespace("\ta") ~is "\t"
+  check: take_whitespace(" \t \t\t  \t\t\t   a") ~is " \t \t\t  \t\t\t   "
+
+def Silksong_Mono_dissector_sorted_lines:
+  sort_field_groups(Silksong_Mono_dissector_lines)
+
+def Silksong_Mono_dissector_out:
+  Port.Output.open_file(
+    Silksong_Mono_dissector_txt,
+    ~exists: #'can_update,
+  )
+
+for (l: Silksong_Mono_dissector_sorted_lines):
+  Silksong_Mono_dissector_out.println(l)
+

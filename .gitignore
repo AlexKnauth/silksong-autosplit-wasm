@@ -2,10 +2,21 @@
 /target
 asr-debugger.exe
 
+# Racket-generated files
+compiled/
+/doc/
+/out/
+/*.exe
+/*.app
+
 # Editor-generated files
 .vscode/settings.json
 .vsidx
 .vs/
+*~
+*.bak
+\#*
+.\#*
 
 # OS-generated files
 .DS_Store
