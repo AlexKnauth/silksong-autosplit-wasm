@@ -164,6 +164,27 @@
 			methods
 			base class
 
+		19507c11c98 : CheckpointSprite
+			static fields
+			fields
+				20 : startSprites (type: UnityEngine.Sprite[])
+				28 : loopSprites (type: UnityEngine.Sprite[])
+				30 : endSprites (type: UnityEngine.Sprite[])
+				38 : image (type: UnityEngine.UI.Image)
+				40 : audioSource (type: UnityEngine.AudioSource)
+				48 : framesPerSecond (type: System.Single)
+				4c : isShowing (type: System.Boolean)
+				50 : state (type: CheckpointSprite.States)
+				54 : frameTimer (type: System.Single)
+			methods
+			base class
+		19507c11f18 : CheckpointSprite+States
+			static fields
+			fields
+				10 : value__ (type: System.Int32)
+			methods
+			base class
+
 		2ac95f7af48 : GameManager
 			static fields
 				0 : <IsCollectingGarbage>k__BackingField (type: System.Boolean)
