@@ -142,6 +142,7 @@ def Silksong_Mono_dissector_out:
   Port.Output.open_file(
     Silksong_Mono_dissector_txt,
     ~exists: #'can_update,
+    ~mode: #'text,
   )
 
 for (l: Silksong_Mono_dissector_sorted_lines):
