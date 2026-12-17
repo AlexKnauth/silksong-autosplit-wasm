@@ -19,6 +19,9 @@ fmt:
 clippy:
 	cargo clippy --all-features -- -A clippy::nonminimal_bool
 
+sort:
+	racket Silksong_Mono_dissector_sort.rhm
+
 clean:
 	rm splits/*/*.tmp
 	rm examples/splits.json.tmp
