@@ -2431,7 +2431,8 @@ pub fn transition_splits(
                 || (scenes.old == "Library_07" && scenes.current == "Shadow_22")
                 || (scenes.old == "Dust_09" && scenes.current == "Shadow_04")
                 || (scenes.old == "Bellway_Shadow" && scenes.current == "Shadow_04")
-                || (scenes.old == "Aqueduct_04" && scenes.current == "Shadow_01"),
+                || (scenes.old == "Aqueduct_04" && scenes.current == "Shadow_01")
+                || (scenes.old == "Bay_04" && scenes.current == "Shadow_23"),
         ),
         Split::EnterExhaustOrgan => {
             should_split(scenes.old == "Dust_09" && scenes.current == "Organ_01")
