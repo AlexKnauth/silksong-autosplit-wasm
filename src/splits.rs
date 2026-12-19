@@ -1988,6 +1988,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Saltpillo
     Saltpillo,
+    /// Salt Satchel (Tool)
+    ///
+    /// Splits when obtaining the Salt Satchel
+    SaltSatchel,
     /// Threefold Pin (Tool)
     ///
     /// Splits when obtaining the Threefold Pin
@@ -3800,6 +3804,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::Trextant => should_split(store.has_tool(&utf16!("Treasure Tracker"), e)),
         Split::DeepPearl => should_split(store.has_tool(&utf16!("Deep Pearl"), e)),
         Split::Saltpillo => should_split(store.has_tool(&utf16!("Dustpilo"), e)),
+        Split::SaltSatchel => should_split(store.has_tool(&utf16!("Salt Satchel"), e)),
         // endregion Tools
 
         // region: Collectables
