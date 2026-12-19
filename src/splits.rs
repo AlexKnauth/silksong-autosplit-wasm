@@ -1451,6 +1451,10 @@ pub enum Split {
     ///
     /// Splits when encountering the Dreadclaw Arena
     DreadclawArenaEncountered,
+    /// Encountered Plasmidia (Boss)
+    ///
+    /// Splits when encountering Plasmidia for the first time
+    EncounteredPlasmidia,
     // endregion: Drowned Depths
 
     // region: ShakraEncounters
@@ -3518,6 +3522,9 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             mem.deref(&pd.encountered_kelp_pirate_crew)
                 .unwrap_or_default(),
         ),
+        Split::EncounteredPlasmidia => {
+            should_split(mem.deref(&pd.encountered_blue_angel).unwrap_or_default())
+        }
         // endregion: Drowned Depths
 
         // region: ShakraEncounters
