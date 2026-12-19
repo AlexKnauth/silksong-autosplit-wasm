@@ -380,10 +380,10 @@ declare_pointers!(GameManagerPointers {
         0,
         &["_instance", "sceneLoad"],
     ),
-    scene_load_activation_allowed: UnityPointer<3> = UnityPointer::new(
+    scene_load_wait_for_fade: UnityPointer<3> = UnityPointer::new(
         "GameManager",
         0,
-        &["_instance", "sceneLoad", "<IsActivationAllowed>k__BackingField"],
+        &["_instance", "sceneLoad", "<WaitForFade>k__BackingField"],
     ),
 });
 
@@ -757,7 +757,7 @@ pub struct SceneStore {
     new_data_next: bool,
     last_next: bool,
     last_changed: bool,
-    last_scene_load_activation_allowed: bool,
+    last_scene_load_wait_for_fade: bool,
     pub split_this_transition: bool,
 }
 
@@ -771,7 +771,7 @@ impl SceneStore {
             new_data_next: false,
             last_next: true,
             last_changed: false,
-            last_scene_load_activation_allowed: false,
+            last_scene_load_wait_for_fade: false,
             split_this_transition: false,
         }
     }
@@ -824,15 +824,14 @@ impl SceneStore {
         let scene_load_null: bool = mem
             .deref(&gm.scene_load)
             .is_ok_and(|a: Address64| a.is_null());
-        let scene_load_activation_allowed: bool = mem
-            .deref(&gm.scene_load_activation_allowed)
-            .unwrap_or_default();
-        if scene_load_null || scene_load_activation_allowed {
+        let scene_load_wait_for_fade: bool =
+            mem.deref(&gm.scene_load_wait_for_fade).unwrap_or_default();
+        if scene_load_null || !scene_load_wait_for_fade {
             self.new_next_scene_name(mem.read_string(&gm.next_scene_name).unwrap_or_default());
         }
-        let new_scene_load_activation_allowed =
-            !self.last_scene_load_activation_allowed && scene_load_activation_allowed;
-        self.last_scene_load_activation_allowed = scene_load_activation_allowed;
+        let new_scene_load_wait_for_fade_false =
+            self.last_scene_load_wait_for_fade && !scene_load_wait_for_fade;
+        self.last_scene_load_wait_for_fade = scene_load_wait_for_fade;
 
         if self.new_data_next {
             self.new_data_curr = false;
@@ -871,7 +870,7 @@ impl SceneStore {
                 self.prev_scene_name, self.curr_scene_name
             ));
             true
-        } else if new_scene_load_activation_allowed {
+        } else if new_scene_load_wait_for_fade_false {
             self.last_changed = false;
             self.split_this_transition = false;
             #[cfg(debug_assertions)]
