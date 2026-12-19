@@ -2016,6 +2016,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Lava Lure
     LavaLure,
+    /// Lifeblood Lure (Tool)
+    ///
+    /// Splits when obtaining the Lifeblood Lure
+    LifebloodLure,
     /// Threefold Pin (Tool)
     ///
     /// Splits when obtaining the Threefold Pin
@@ -3856,6 +3860,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::Saltpillo => should_split(store.has_tool(&utf16!("Dustpilo"), e)),
         Split::SaltSatchel => should_split(store.has_tool(&utf16!("Salt Satchel"), e)),
         Split::LavaLure => should_split(mem.deref(&pd.has_lava_lure).unwrap_or_default()),
+        Split::LifebloodLure => should_split(mem.deref(&pd.has_locket_lure).unwrap_or_default()),
         // endregion Tools
 
         // region: Collectables

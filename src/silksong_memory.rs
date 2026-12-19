@@ -460,6 +460,7 @@ declare_pointers!(PlayerDataPointers {
     encountered_blue_angel: UnityPointer<3> = pdp("encounteredBlueAngel"),
     defeated_blue_angel: UnityPointer<3> = pdp("defeatedBlueAngel"),
     has_lava_lure: UnityPointer<3> = pdp("hasLavaLure"),
+    has_locket_lure: UnityPointer<3> = pdp("HasLocketLure"),
     nail_upgrades: UnityPointer<3> = pdp("nailUpgrades"),
     silk_max: UnityPointer<3> = pdp("silkMax"),
     silk_spool_parts: UnityPointer<3> = pdp("silkSpoolParts"),
