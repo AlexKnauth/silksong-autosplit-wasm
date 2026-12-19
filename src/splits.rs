@@ -1392,6 +1392,10 @@ pub enum Split {
     ///
     /// Splits when encountering Plasmalax
     PlasmalaxEncountered,
+    /// Plasmalax (Transition)
+    ///
+    /// Splits on the transition after defeating Plasmalax
+    PlasmalaxTrans,
     // endregion: Gamorga
 
     // region: Hatchery Rock
@@ -2688,6 +2692,9 @@ pub fn transition_splits(
         Split::EnterResearchLab => {
             should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Lab")
         }
+        Split::PlasmalaxTrans => should_split(
+            scenes.old == "Bay_Island_Basement" && scenes.current == "Bay_Island_Basement_03",
+        ),
         // endregion: Gamorga
 
         // region: Dauntilus
