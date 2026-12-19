@@ -114,6 +114,8 @@ public enum HeroTransitionState
 // HERO_TRANSITION_STATE 2, 3: Waiting to enter, Entering?
 pub const HERO_TRANSITION_STATE_WAITING_TO_ENTER_LEVEL: i32 = 2;
 
+pub const CHECKPOINT_SPRITE_STATE_NOT_STARTED: i32 = 0;
+
 pub struct StringListOffsets {
     string_len: u64,
     string_contents: u64,
@@ -320,6 +322,11 @@ declare_pointers!(GameManagerPointers {
         "GameManager",
         0,
         &["_instance", "<ui>k__BackingField", "slotFour", "blackThreadImpactsLeft"],
+    ),
+    checkpoint_sprite_state: UnityPointer<4> = UnityPointer::new(
+        "GameManager",
+        0,
+        &["_instance", "<ui>k__BackingField", "checkpointSprite", "state"],
     ),
     accepting_input: UnityPointer<3> = UnityPointer::new(
         "GameManager",

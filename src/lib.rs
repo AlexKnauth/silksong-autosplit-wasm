@@ -32,8 +32,9 @@ use crate::{
     silksong_memory::{
         attach_silksong, get_any_slot_black_threaded, get_game_state, get_health,
         is_menu_state_save_profiles, Env, GameManagerPointers, Memory, PlayerDataPointers,
-        SceneStore, GAME_STATE_CUTSCENE, GAME_STATE_ENTERING_LEVEL, GAME_STATE_EXITING_LEVEL,
-        GAME_STATE_INACTIVE, GAME_STATE_LOADING, GAME_STATE_MAIN_MENU, GAME_STATE_PLAYING,
+        SceneStore, CHECKPOINT_SPRITE_STATE_NOT_STARTED, GAME_STATE_CUTSCENE,
+        GAME_STATE_ENTERING_LEVEL, GAME_STATE_EXITING_LEVEL, GAME_STATE_INACTIVE,
+        GAME_STATE_LOADING, GAME_STATE_MAIN_MENU, GAME_STATE_PLAYING,
         HERO_TRANSITION_STATE_WAITING_TO_ENTER_LEVEL, MENU_TITLE, NON_MENU_GAME_STATES,
         OPENING_SCENES, QUIT_TO_MENU, UI_STATE_CUTSCENE, UI_STATE_MAIN_MENU, UI_STATE_PAUSED,
         UI_STATE_PLAYING,
@@ -1094,6 +1095,7 @@ fn load_removal(settings: &Settings, state: &mut AutoSplitterState, e: &Env) {
     let scene_load_activation_allowed: bool = mem
         .deref(&gm.scene_load_activation_allowed)
         .unwrap_or_default();
+    let checkpoint_sprite_state: i32 = mem.deref(&gm.checkpoint_sprite_state).unwrap_or_default();
     let is_inventory_open: bool = mem.deref(&pd.is_inventory_open).unwrap_or_default();
     // TODO: tile_map_dirty, uses_scene_transition_routine
 
@@ -1107,7 +1109,9 @@ fn load_removal(settings: &Settings, state: &mut AutoSplitterState, e: &Env) {
             && !state.mms_room_dupe)
         || ((game_state == GAME_STATE_EXITING_LEVEL
             && ui_state != UI_STATE_CUTSCENE
-            && (scene_load_null || scene_load_activation_allowed)
+            && (scene_load_null
+                || scene_load_activation_allowed
+                || checkpoint_sprite_state != CHECKPOINT_SPRITE_STATE_NOT_STARTED)
             && !is_inventory_open
             && !state.mms_room_dupe)
             || game_state == GAME_STATE_LOADING)
