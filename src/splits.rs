@@ -1455,6 +1455,10 @@ pub enum Split {
     ///
     /// Splits when encountering Plasmidia for the first time
     EncounteredPlasmidia,
+    /// Plasmidia (Boss)
+    ///
+    /// Splits when defeating Plasmidia
+    Plasmidia,
     // endregion: Drowned Depths
 
     // region: ShakraEncounters
@@ -3525,6 +3529,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::EncounteredPlasmidia => {
             should_split(mem.deref(&pd.encountered_blue_angel).unwrap_or_default())
         }
+        Split::Plasmidia => should_split(mem.deref(&pd.defeated_blue_angel).unwrap_or_default()),
         // endregion: Drowned Depths
 
         // region: ShakraEncounters
