@@ -1392,6 +1392,10 @@ pub enum Split {
     ///
     /// Splits when encountering Plasmalax
     PlasmalaxEncountered,
+    /// Plasmalax (Transition)
+    ///
+    /// Splits on the transition after defeating Plasmalax
+    PlasmalaxTrans,
     // endregion: Gamorga
 
     // region: Hatchery Rock
@@ -1436,7 +1440,34 @@ pub enum Split {
     ///
     /// Splits when entering through the Pale Lake Craftmetal shortcut
     EnterUpperPharloomBay,
+    /// Bay Ambush (Mini Boss)
+    ///
+    /// Splits after talking to Captain Blueblood in the Pharloom Bay ambush
+    BayAmbush,
     // endregion: Pharloom Bay
+
+    // region: Drowned Depths
+    /// Dreadclaw Arena Encountered (Mini Boss)
+    ///
+    /// Splits when encountering the Dreadclaw Arena
+    DreadclawArenaEncountered,
+    /// Dreadclaw (Boss)
+    ///
+    /// Splits when Dreadclaw is defeated
+    Dreadclaw,
+    /// Encountered Plasmidia (Boss)
+    ///
+    /// Splits when encountering Plasmidia for the first time
+    EncounteredPlasmidia,
+    /// Plasmidia (Boss)
+    ///
+    /// Splits when defeating Plasmidia
+    Plasmidia,
+    /// Plasmidia (Menu)
+    ///
+    /// Splits on the main menu after defeating Plasmidia
+    PlasmidiaMenu,
+    // endregion: Drowned Depths
 
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
@@ -1805,6 +1836,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Dead Bug's Purse
     DeadBugsPurse,
+    /// Deep Pearl (Tool)
+    ///
+    /// Splits when obtaining the Deep Pearl
+    DeepPearl,
     /// Delver's Drill (Tool)
     ///
     /// Splits when obtaining the Delver's Drill
@@ -1837,6 +1872,18 @@ pub enum Split {
     ///
     /// Splits when obtaining the Injector Band
     InjectorBand,
+    /// Lava Lure (Tool)
+    ///
+    /// Splits when obtaining the Lava Lure
+    LavaLure,
+    /// Lifeblood Lure (Tool)
+    ///
+    /// Splits when obtaining the Lifeblood Lure
+    LifebloodLure,
+    /// Linecaster (Tool)
+    ///
+    /// Splits when obtaining the Linecatcher
+    Linecaster,
     /// Longclaw (Tool)
     ///
     /// Splits when obtaining the Longclaw
@@ -1897,6 +1944,14 @@ pub enum Split {
     ///
     /// Splits when obtaining the Rosary Cannon
     RosaryCannon,
+    /// Saltpillo (Tool)
+    ///
+    /// Splits when obtaining the Saltpillo
+    Saltpillo,
+    /// Salt Satchel (Tool)
+    ///
+    /// Splits when obtaining the Salt Satchel
+    SaltSatchel,
     /// Sawtooth Circlet (Tool)
     ///
     /// Splits when obtaining the Sawtooth Circlet
@@ -1969,6 +2024,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Throwing Ring
     ThrowingRing,
+    /// Trextant (Tool)
+    ///
+    /// Splits when obtaining the Trextant
+    Trextant,
     /// Volt Filament (Tool)
     ///
     /// Splits when obtaining the Volt Filament
@@ -2151,6 +2210,14 @@ pub fn menu_splits(
                 .is_some_and(|m| m.current),
         ),
         // endregion: The Pillars
+
+        // region: Drowned Depths
+        Split::PlasmidiaMenu => should_split(
+            store
+                .get_bool_pair("defeated_blue_angel")
+                .is_some_and(|m| m.current),
+        ),
+        // endregion: Drowned Depths
 
         // else
         _ => should_split(false),
@@ -2364,7 +2431,8 @@ pub fn transition_splits(
                 || (scenes.old == "Library_07" && scenes.current == "Shadow_22")
                 || (scenes.old == "Dust_09" && scenes.current == "Shadow_04")
                 || (scenes.old == "Bellway_Shadow" && scenes.current == "Shadow_04")
-                || (scenes.old == "Aqueduct_04" && scenes.current == "Shadow_01"),
+                || (scenes.old == "Aqueduct_04" && scenes.current == "Shadow_01")
+                || (scenes.old == "Bay_04" && scenes.current == "Shadow_23"),
         ),
         Split::EnterExhaustOrgan => {
             should_split(scenes.old == "Dust_09" && scenes.current == "Organ_01")
@@ -2657,6 +2725,9 @@ pub fn transition_splits(
         Split::EnterResearchLab => {
             should_split(scenes.old == "Bay_Island" && scenes.current == "Bay_Island_Lab")
         }
+        Split::PlasmalaxTrans => should_split(
+            scenes.old == "Bay_Island_Basement" && scenes.current == "Bay_Island_Basement_03",
+        ),
         // endregion: Gamorga
 
         // region: Dauntilus
@@ -3469,6 +3540,34 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         ),
         // endregion: Dauntilus
 
+        // region: Pharloom Bay
+        Split::BayAmbush => {
+            should_split(mem.deref(&pd.defeated_bay_town_assault).unwrap_or_default())
+        }
+        // endregion: Pharloom Bay
+
+        // region: Drowned Depths
+        Split::DreadclawArenaEncountered => should_split(
+            mem.deref(&pd.encountered_kelp_pirate_crew)
+                .unwrap_or_default(),
+        ),
+        Split::Dreadclaw => {
+            should_split(mem.deref(&pd.defeated_kelp_pirate_crew).unwrap_or_default())
+        }
+        Split::EncounteredPlasmidia => {
+            should_split(mem.deref(&pd.encountered_blue_angel).unwrap_or_default())
+        }
+        Split::Plasmidia => should_split(mem.deref(&pd.defeated_blue_angel).unwrap_or_default()),
+        Split::PlasmidiaMenu => {
+            store.get_bool_pair_bang(
+                "defeated_blue_angel",
+                &|e| e?.mem.deref(&e?.pd.defeated_blue_angel).ok(),
+                Some(e),
+            );
+            should_split(false)
+        }
+        // endregion: Drowned Depths
+
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
             should_split(mem.deref(&pd.seen_mapper_bonetown).unwrap_or_default())
@@ -3756,6 +3855,13 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::SpiderStrings => should_split(store.has_tool(&utf16!("Musician Charm"), e)),
         Split::SilkspeedAnklets => should_split(store.has_tool(&utf16!("Sprintmaster"), e)),
         Split::ThiefsMark => should_split(store.has_tool(&utf16!("Thief Charm"), e)),
+        Split::Linecaster => should_split(store.has_tool(&utf16!("Linecaster"), e)),
+        Split::Trextant => should_split(store.has_tool(&utf16!("Treasure Tracker"), e)),
+        Split::DeepPearl => should_split(store.has_tool(&utf16!("Deep Pearl"), e)),
+        Split::Saltpillo => should_split(store.has_tool(&utf16!("Dustpilo"), e)),
+        Split::SaltSatchel => should_split(store.has_tool(&utf16!("Salt Satchel"), e)),
+        Split::LavaLure => should_split(mem.deref(&pd.has_lava_lure).unwrap_or_default()),
+        Split::LifebloodLure => should_split(mem.deref(&pd.has_locket_lure).unwrap_or_default()),
         // endregion Tools
 
         // region: Collectables
