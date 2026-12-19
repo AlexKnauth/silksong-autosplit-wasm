@@ -1972,6 +1972,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Thief's Mark
     ThiefsMark,
+    /// Linecaster (Tool)
+    ///
+    /// Splits when obtaining the Linecatcher
+    Linecaster,
     /// Threefold Pin (Tool)
     ///
     /// Splits when obtaining the Threefold Pin
@@ -3780,6 +3784,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::SpiderStrings => should_split(store.has_tool(&utf16!("Musician Charm"), e)),
         Split::SilkspeedAnklets => should_split(store.has_tool(&utf16!("Sprintmaster"), e)),
         Split::ThiefsMark => should_split(store.has_tool(&utf16!("Thief Charm"), e)),
+        Split::Linecaster => should_split(store.has_tool(&utf16!("Linecaster"), e)),
         // endregion Tools
 
         // region: Collectables
