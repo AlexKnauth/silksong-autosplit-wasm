@@ -454,6 +454,7 @@ declare_pointers!(PlayerDataPointers {
     defeated_bay_gull: UnityPointer<3> = pdp("defeatedBayGull"),
     destroyed_bay_galleon_engine: UnityPointer<3> = pdp("destroyedBayGalleonEngine"),
     collected_pirate_lodestone: UnityPointer<3> = pdp("collectedPirateLodestone"),
+    encountered_kelp_pirate_crew: UnityPointer<3> = pdp("encounteredKelpPirateCrew"),
     nail_upgrades: UnityPointer<3> = pdp("nailUpgrades"),
     silk_max: UnityPointer<3> = pdp("silkMax"),
     silk_spool_parts: UnityPointer<3> = pdp("silkSpoolParts"),

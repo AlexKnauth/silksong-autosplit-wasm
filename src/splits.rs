@@ -1438,6 +1438,13 @@ pub enum Split {
     EnterUpperPharloomBay,
     // endregion: Pharloom Bay
 
+    // region: Drowned Depths
+    /// Dreadclaw Arena Encountered (Mini Boss)
+    ///
+    /// Splits when encountering the Dreadclaw Arena
+    DreadclawArenaEncountered,
+    // endregion: Drowned Depths
+
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
     ///
@@ -3468,6 +3475,13 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
                 .unwrap_or_default(),
         ),
         // endregion: Dauntilus
+
+        // region: Drowned Depths
+        Split::DreadclawArenaEncountered => should_split(
+            mem.deref(&pd.encountered_kelp_pirate_crew)
+                .unwrap_or_default(),
+        ),
+        // endregion: Drowned Depths
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
