@@ -1436,6 +1436,10 @@ pub enum Split {
     ///
     /// Splits when entering through the Pale Lake Craftmetal shortcut
     EnterUpperPharloomBay,
+    /// Bay Ambush (Mini Boss)
+    ///
+    /// Splits after talking to Captain Blueblood in the Pharloom Bay ambush
+    BayAmbush,
     // endregion: Pharloom Bay
 
     // region: Drowned Depths
@@ -3475,6 +3479,12 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
                 .unwrap_or_default(),
         ),
         // endregion: Dauntilus
+
+        // region: Pharloom Bay
+        Split::BayAmbush => {
+            should_split(mem.deref(&pd.defeated_bay_town_assault).unwrap_or_default())
+        }
+        // endregion: Pharloom Bay
 
         // region: Drowned Depths
         Split::DreadclawArenaEncountered => should_split(
