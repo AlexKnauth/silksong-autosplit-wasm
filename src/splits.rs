@@ -1980,6 +1980,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Trextant
     Trextant,
+    /// Deep Pearl (Tool)
+    ///
+    /// Splits when obtaining the Deep Pearl
+    DeepPearl,
     /// Threefold Pin (Tool)
     ///
     /// Splits when obtaining the Threefold Pin
@@ -3790,6 +3794,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::ThiefsMark => should_split(store.has_tool(&utf16!("Thief Charm"), e)),
         Split::Linecaster => should_split(store.has_tool(&utf16!("Linecaster"), e)),
         Split::Trextant => should_split(store.has_tool(&utf16!("Treasure Tracker"), e)),
+        Split::DeepPearl => should_split(store.has_tool(&utf16!("Deep Pearl"), e)),
         // endregion Tools
 
         // region: Collectables
