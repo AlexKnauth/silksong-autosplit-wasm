@@ -1836,6 +1836,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Dead Bug's Purse
     DeadBugsPurse,
+    /// Deep Pearl (Tool)
+    ///
+    /// Splits when obtaining the Deep Pearl
+    DeepPearl,
     /// Delver's Drill (Tool)
     ///
     /// Splits when obtaining the Delver's Drill
@@ -1868,6 +1872,18 @@ pub enum Split {
     ///
     /// Splits when obtaining the Injector Band
     InjectorBand,
+    /// Lava Lure (Tool)
+    ///
+    /// Splits when obtaining the Lava Lure
+    LavaLure,
+    /// Lifeblood Lure (Tool)
+    ///
+    /// Splits when obtaining the Lifeblood Lure
+    LifebloodLure,
+    /// Linecaster (Tool)
+    ///
+    /// Splits when obtaining the Linecatcher
+    Linecaster,
     /// Longclaw (Tool)
     ///
     /// Splits when obtaining the Longclaw
@@ -1928,6 +1944,14 @@ pub enum Split {
     ///
     /// Splits when obtaining the Rosary Cannon
     RosaryCannon,
+    /// Saltpillo (Tool)
+    ///
+    /// Splits when obtaining the Saltpillo
+    Saltpillo,
+    /// Salt Satchel (Tool)
+    ///
+    /// Splits when obtaining the Salt Satchel
+    SaltSatchel,
     /// Sawtooth Circlet (Tool)
     ///
     /// Splits when obtaining the Sawtooth Circlet
@@ -1992,34 +2016,6 @@ pub enum Split {
     ///
     /// Splits when obtaining the Thief's Mark
     ThiefsMark,
-    /// Linecaster (Tool)
-    ///
-    /// Splits when obtaining the Linecatcher
-    Linecaster,
-    /// Trextant (Tool)
-    ///
-    /// Splits when obtaining the Trextant
-    Trextant,
-    /// Deep Pearl (Tool)
-    ///
-    /// Splits when obtaining the Deep Pearl
-    DeepPearl,
-    /// Saltpillo (Tool)
-    ///
-    /// Splits when obtaining the Saltpillo
-    Saltpillo,
-    /// Salt Satchel (Tool)
-    ///
-    /// Splits when obtaining the Salt Satchel
-    SaltSatchel,
-    /// Lava Lure (Tool)
-    ///
-    /// Splits when obtaining the Lava Lure
-    LavaLure,
-    /// Lifeblood Lure (Tool)
-    ///
-    /// Splits when obtaining the Lifeblood Lure
-    LifebloodLure,
     /// Threefold Pin (Tool)
     ///
     /// Splits when obtaining the Threefold Pin
@@ -2028,6 +2024,10 @@ pub enum Split {
     ///
     /// Splits when obtaining the Throwing Ring
     ThrowingRing,
+    /// Trextant (Tool)
+    ///
+    /// Splits when obtaining the Trextant
+    Trextant,
     /// Volt Filament (Tool)
     ///
     /// Splits when obtaining the Volt Filament
