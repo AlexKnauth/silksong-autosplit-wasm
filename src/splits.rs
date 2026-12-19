@@ -1459,6 +1459,10 @@ pub enum Split {
     ///
     /// Splits when defeating Plasmidia
     Plasmidia,
+    /// Plasmidia (Menu)
+    ///
+    /// Splits on the main menu after defeating Plasmidia
+    PlasmidiaMenu,
     // endregion: Drowned Depths
 
     // region: ShakraEncounters
@@ -2194,6 +2198,14 @@ pub fn menu_splits(
                 .is_some_and(|m| m.current),
         ),
         // endregion: The Pillars
+
+        // region: Drowned Depths
+        Split::PlasmidiaMenu => should_split(
+            store
+                .get_bool_pair("defeated_blue_angel")
+                .is_some_and(|m| m.current),
+        ),
+        // endregion: Drowned Depths
 
         // else
         _ => should_split(false),
@@ -3530,6 +3542,14 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.encountered_blue_angel).unwrap_or_default())
         }
         Split::Plasmidia => should_split(mem.deref(&pd.defeated_blue_angel).unwrap_or_default()),
+        Split::PlasmidiaMenu => {
+            store.get_bool_pair_bang(
+                "defeated_blue_angel",
+                &|e| e?.mem.deref(&e?.pd.defeated_blue_angel).ok(),
+                Some(e),
+            );
+            should_split(false)
+        }
         // endregion: Drowned Depths
 
         // region: ShakraEncounters
