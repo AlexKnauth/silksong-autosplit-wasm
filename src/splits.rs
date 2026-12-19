@@ -1451,6 +1451,10 @@ pub enum Split {
     ///
     /// Splits when encountering the Dreadclaw Arena
     DreadclawArenaEncountered,
+    /// Dreadclaw (Boss)
+    ///
+    /// Splits when Dreadclaw is defeated
+    Dreadclaw,
     /// Encountered Plasmidia (Boss)
     ///
     /// Splits when encountering Plasmidia for the first time
@@ -3538,6 +3542,9 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             mem.deref(&pd.encountered_kelp_pirate_crew)
                 .unwrap_or_default(),
         ),
+        Split::Dreadclaw => {
+            should_split(mem.deref(&pd.defeated_kelp_pirate_crew).unwrap_or_default())
+        }
         Split::EncounteredPlasmidia => {
             should_split(mem.deref(&pd.encountered_blue_angel).unwrap_or_default())
         }
