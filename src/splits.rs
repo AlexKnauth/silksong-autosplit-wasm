@@ -1722,6 +1722,10 @@ pub enum Split {
     ///
     /// Splits after defeating the Skull Tyrant
     SkullTyrant1,
+    /// Skull Tyrant Exit (Transition)
+    ///
+    /// Splits on the transition after defeating the Skull Tyrant
+    SkullTyrant1Exit,
     /// Sherma Returned (NPC)
     ///
     /// Splits when Sherma is rescued and time passes
@@ -2768,6 +2772,9 @@ pub fn transition_splits(
         ),
         Split::ForebrothersTrans => {
             should_split(ss.changed() && mem.deref(&pd.defeated_dock_foremen).unwrap_or_default())
+        }
+        Split::SkullTyrant1Exit => {
+            should_split(ss.changed() && mem.deref(&pd.skull_king_defeated).unwrap_or_default())
         }
         Split::SilkSoarTrans => {
             should_split(ss.changed() && mem.deref(&pd.has_super_jump).unwrap_or_default())
