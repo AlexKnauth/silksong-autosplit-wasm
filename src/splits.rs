@@ -447,6 +447,14 @@ pub enum Split {
     ///
     /// Splits on the transition after obtaining Cross Stitch
     CrossStitchTrans,
+    /// Enter Quick Sling (Transition)
+    ///
+    /// Splits when entering Quick Sling room (Shadow_11)
+    EnterQuickSling,
+    /// Enter Groal (Transition)
+    ///
+    /// Splits when entering Groal's arena (Shadow_18)
+    EnterGroal,
     /// Trail's End (Transition)
     ///
     /// Splits on the transition out of the room to complete Trail's End
@@ -2443,6 +2451,10 @@ pub fn transition_splits(
         Split::CrossStitchTrans => {
             should_split(ss.changed() && mem.deref(&pd.has_parry).unwrap_or_default())
         }
+        Split::EnterQuickSling => should_split(scenes.current == "Shadow_11" && ss.changed()),
+        Split::EnterGroal => should_split(
+            scenes.current == "Shadow_18" && !scenes.old.starts_with("Shadow_Bilehaven_Room"),
+        ),
         Split::TrailsEndTrans => {
             should_split(scenes.old == "Shadow_24" && scenes.current == "Shadow_19")
         }
