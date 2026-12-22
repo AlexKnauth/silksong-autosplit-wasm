@@ -3030,7 +3030,10 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.defeated_ant_trapper).unwrap_or_default())
         }
         Split::Skarrgard3 => should_split(mem.deref(&pd.skarrgard_3_defeated).unwrap_or_default()),
-        Split::SprintmasterMemento => should_split(todo!("CollectedMementoSprintmaster")),
+        Split::SprintmasterMemento => should_split(
+            mem.deref(&pd.collected_memento_sprintmaster)
+                .unwrap_or_default(),
+        ),
         // endregion: FarFields
 
         // region: Greymoor
@@ -3051,8 +3054,12 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
                 && mem.read_string(&gm.scene_name).unwrap_or_default() == "Halfway_01",
         ),
         Split::Crawfather => should_split(mem.deref(&pd.defeated_crawfather).unwrap_or_default()),
-        Split::CrawMemento => should_split(todo!("PickedUpCrowMemento")),
-        Split::HuntersMemento => should_split(todo!("nuuMementoAwarded")),
+        Split::CrawMemento => {
+            should_split(mem.deref(&pd.picked_up_crow_memento).unwrap_or_default())
+        }
+        Split::HuntersMemento => {
+            should_split(mem.deref(&pd.nuu_memento_awarded).unwrap_or_default())
+        }
         // endregion: Greymoor
 
         // region: WispThicket
@@ -3147,7 +3154,9 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::WatcherAtTheEdge => {
             should_split(mem.deref(&pd.defeated_grey_warrior).unwrap_or_default())
         }
-        Split::GreyMemento => should_split(todo!("CollectedMementoGrey")),
+        Split::GreyMemento => {
+            should_split(mem.deref(&pd.collected_memento_grey).unwrap_or_default())
+        }
         // endregion: SandsOfKarak
 
         // region: Acts
@@ -3239,7 +3248,9 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.flea_games_started).unwrap_or_default())
         }
         Split::FleaFestivalEnd => should_split(mem.deref(&pd.flea_games_ended).unwrap_or_default()),
-        Split::GuardiansMemento => should_split(todo!("FleaGamesMementoGiven")),
+        Split::GuardiansMemento => {
+            should_split(mem.deref(&pd.flea_games_memento_given).unwrap_or_default())
+        }
         // endregion: PutrifiedDucts
 
         // region: TheCradle
@@ -3634,7 +3645,10 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         // endregion: Drowned Depths
 
         // region: Saltbreak Manor
-        Split::ReelersMemento => should_split(todo!("BayMansionAttendantGaveMemento")),
+        Split::ReelersMemento => should_split(
+            mem.deref(&pd.bay_mansion_attendant_gave_memento)
+                .unwrap_or_default(),
+        ),
         // endregion: Saltbreak Manor
 
         // region: ShakraEncounters
