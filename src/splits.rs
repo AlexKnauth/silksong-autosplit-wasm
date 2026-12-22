@@ -108,6 +108,10 @@ pub enum Split {
     // endregion: MossLands
 
     // region: Marrow
+    /// Enter Marrow (Transition)
+    ///
+    /// Splits when entering the Marrow
+    EnterMarrow,
     /// Bell Beast (Boss)
     ///
     /// Splits when defeating the Bell Beast
@@ -2273,6 +2277,16 @@ pub fn transition_splits(
         // endregion: MossLands
 
         // region: Marrow
+        Split::EnterMarrow => should_split(
+            (scenes.current == "Bone_01" && !scenes.old.starts_with("Bone_"))
+                || (scenes.current == "Bone_04"
+                    && !starts_with_any(scenes.old, &["Bone_01", "Bone_03", "Bone_05"]))
+                || (scenes.current == "Bone_05"
+                    && !starts_with_any(scenes.old, &["Bone_04", "Bellshrine", "Memory"]))
+                || (scenes.current == "Bone_06" && !scenes.old.starts_with("Bone_"))
+                || (scenes.current == "Bone_08" && !scenes.old.starts_with("Bone_"))
+                || (scenes.current == "Bone_09" && !scenes.old.starts_with("Bone_")),
+        ),
         Split::BellBeastTrans => {
             should_split(ss.changed() && mem.deref(&pd.defeated_bell_beast).unwrap_or_default())
         }
