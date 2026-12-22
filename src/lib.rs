@@ -690,9 +690,7 @@ async fn main() {
                 let _: bool = mem.deref(&gm.hero_recoil_frozen).unwrap_or_default();
                 let _: i32 = mem.deref(&gm.hero_transition_state).unwrap_or_default();
                 let _: Address64 = mem.deref(&gm.scene_load).unwrap_or_default();
-                let _: bool = mem
-                    .deref(&gm.scene_load_activation_allowed)
-                    .unwrap_or_default();
+                let _: bool = mem.deref(&gm.scene_load_wait_for_fade).unwrap_or_default();
                 let _: Address64 = mem.deref(&gm.next_scene_name).unwrap_or_default();
                 let _: Address64 = mem.deref(&gm.scene_name).unwrap_or_default();
                 let _: i32 = mem.deref(&gm.ui_state_vanilla).unwrap_or_default();
@@ -1091,9 +1089,8 @@ fn load_removal(settings: &Settings, state: &mut AutoSplitterState, e: &Env) {
     let scene_load_null: bool = mem
         .deref(&gm.scene_load)
         .is_ok_and(|a: Address64| a.is_null());
-    let scene_load_activation_allowed: bool = mem
-        .deref(&gm.scene_load_activation_allowed)
-        .unwrap_or_default();
+    let scene_load_wait_for_fade: bool =
+        mem.deref(&gm.scene_load_wait_for_fade).unwrap_or_default();
     let is_inventory_open: bool = mem.deref(&pd.is_inventory_open).unwrap_or_default();
     // TODO: tile_map_dirty, uses_scene_transition_routine
 
@@ -1107,7 +1104,7 @@ fn load_removal(settings: &Settings, state: &mut AutoSplitterState, e: &Env) {
             && !state.mms_room_dupe)
         || ((game_state == GAME_STATE_EXITING_LEVEL
             && ui_state != UI_STATE_CUTSCENE
-            && (scene_load_null || scene_load_activation_allowed)
+            && (scene_load_null || !scene_load_wait_for_fade)
             && !is_inventory_open
             && !state.mms_room_dupe)
             || game_state == GAME_STATE_LOADING)
