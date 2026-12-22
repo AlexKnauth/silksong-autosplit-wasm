@@ -229,6 +229,10 @@ pub enum Split {
     ///
     /// Splits when entering the room containing Sprintmaster Swift
     EnterSprintmasterCave,
+    /// Sprintmaster Memento (Item)
+    ///
+    /// Splits when you obtain the Sprintmaster Memento after beating him four times in his races
+    SprintmasterMemento,
     // endregion: FarFields
 
     // region: Greymoor
@@ -280,6 +284,14 @@ pub enum Split {
     ///
     /// Splits when defeating the Crawfather
     Crawfather,
+    /// Craw Memento (Item)
+    ///
+    /// Splits when you obtain the Craw Memento after defeating Crawfather
+    CrawMemento,
+    /// Hunter's Memento (Item)
+    ///
+    /// Splits when you obtain the Hunter's Memento from Nuu after fully completing the Hunter's Journal
+    HuntersMemento,
     // endregion: Greymoor
 
     // region: WispThicket
@@ -572,6 +584,10 @@ pub enum Split {
     ///
     /// Splits when Watcher at the Edge is defeated
     WatcherAtTheEdge,
+    /// Grey Memento (Item)
+    ///
+    /// Splits when you obtain then Grey Memento after defeating Watcher at the Edge
+    GreyMemento,
     // endregion: SandsOfKarak
 
     // region: Acts
@@ -786,6 +802,10 @@ pub enum Split {
     ///
     /// Splits when the Flea Festival has ended
     FleaFestivalEnd,
+    /// Guardian's Memento (Item)
+    ///
+    /// Splits when you obtain the Guardian's Memento after beating all of Seth's high scores in Flea Games
+    GuardiansMemento,
     // endregion: PutrifiedDucts
 
     // region: TheCradle
@@ -1480,6 +1500,13 @@ pub enum Split {
     /// Splits on the main menu after defeating Plasmidia
     PlasmidiaMenu,
     // endregion: Drowned Depths
+
+    // region: Saltbreak Manor
+    /// Reeler's Memento
+    ///
+    /// Splits when you obtain the Reeler's Memento after catching every kind of Reelbug
+    ReelersMemento,
+    // endregion: Saltbreak Manor
 
     // region: ShakraEncounters
     /// Seen Shakra Bonebottom (NPC)
@@ -3003,6 +3030,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.defeated_ant_trapper).unwrap_or_default())
         }
         Split::Skarrgard3 => should_split(mem.deref(&pd.skarrgard_3_defeated).unwrap_or_default()),
+        Split::SprintmasterMemento => should_split(todo!("CollectedMementoSprintmaster")),
         // endregion: FarFields
 
         // region: Greymoor
@@ -3023,6 +3051,8 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
                 && mem.read_string(&gm.scene_name).unwrap_or_default() == "Halfway_01",
         ),
         Split::Crawfather => should_split(mem.deref(&pd.defeated_crawfather).unwrap_or_default()),
+        Split::CrawMemento => should_split(todo!("PickedUpCrowMemento")),
+        Split::HuntersMemento => should_split(todo!("nuuMementoAwarded")),
         // endregion: Greymoor
 
         // region: WispThicket
@@ -3117,6 +3147,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
         Split::WatcherAtTheEdge => {
             should_split(mem.deref(&pd.defeated_grey_warrior).unwrap_or_default())
         }
+        Split::GreyMemento => should_split(todo!("CollectedMementoGrey")),
         // endregion: SandsOfKarak
 
         // region: Acts
@@ -3208,6 +3239,7 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(mem.deref(&pd.flea_games_started).unwrap_or_default())
         }
         Split::FleaFestivalEnd => should_split(mem.deref(&pd.flea_games_ended).unwrap_or_default()),
+        Split::GuardiansMemento => should_split(todo!("FleaGamesMementoGiven")),
         // endregion: PutrifiedDucts
 
         // region: TheCradle
@@ -3600,6 +3632,10 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             should_split(false)
         }
         // endregion: Drowned Depths
+
+        // region: Saltbreak Manor
+        Split::ReelersMemento => should_split(todo!("BayMansionAttendantGaveMemento")),
+        // endregion: Saltbreak Manor
 
         // region: ShakraEncounters
         Split::SeenShakraBonebottom => {
