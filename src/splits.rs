@@ -1602,7 +1602,7 @@ pub enum Split {
     /// Splits when you obtain Nyleth's Heart
     #[alias = "CollectedHeartNyleth"]
     HeartNyleth,
-    /// Enter Khann Memory
+    /// Enter Khann Memory (Transition)
     ///
     /// Splits when entering Khann's Coral Tower memory
     EnterKhannMemory,
