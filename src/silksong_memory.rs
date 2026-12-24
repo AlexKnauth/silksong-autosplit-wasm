@@ -651,6 +651,13 @@ declare_pointers!(PlayerDataPointers {
     encountered_lost_lace: UnityPointer<3> = pdp("EncounteredLostLace"),
     completion_percentage: UnityPointer<3> = pdp("completionPercentage"),
 
+    nuu_memento_awarded: UnityPointer<3> = pdp("nuuMementoAwarded"),
+    picked_up_crow_memento: UnityPointer<3> = pdp("PickedUpCrowMemento"),
+    collected_memento_grey: UnityPointer<3> = pdp("CollectedMementoGrey"),
+    collected_memento_sprintmaster: UnityPointer<3> = pdp("CollectedMementoSprintmaster"),
+    flea_games_memento_given: UnityPointer<3> = pdp("FleaGamesMementoGiven"),
+    bay_mansion_attendant_gave_memento: UnityPointer<3> = pdp("BayMansionAttendantGaveMemento"),
+
     // asr currently struggles to resolve these by name consistently
     // _instance.playerData.Tools.RuntimeData._version
     tools_version: UnityPointer<5> = UnityPointer::new("GameManager", 0, &["_instance", "playerData", "Tools", "0x18", "0x4c"]),
