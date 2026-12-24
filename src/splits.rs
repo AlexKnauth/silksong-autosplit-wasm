@@ -1511,7 +1511,7 @@ pub enum Split {
     // endregion: Drowned Depths
 
     // region: Saltbreak Manor
-    /// Reeler's Memento
+    /// Reeler's Memento (Item)
     ///
     /// Splits when you obtain the Reeler's Memento after catching every kind of Reelbug
     ReelersMemento,
