@@ -244,6 +244,11 @@ pub enum Split {
     ///
     /// Splits when completing the Arena to the left of Halfway Home in Greymoor
     GreymoorHalfwayArena,
+    /// Greymoor Halfway Arena Exit (Transition)
+    ///
+    /// Splits on any transition out of the Arena room to the left of Halfway Home in Greymoor,
+    /// no matter whether the Arena was completed or skipped
+    GreymoorHalfwayArenaExit,
     /// Moorwing (Boss)
     ///
     /// Splits when killing Moorwing
@@ -2368,6 +2373,14 @@ pub fn transition_splits(
         // region: Greymoor
         Split::EnterGreymoor => should_split(
             !scenes.old.starts_with("Greymoor") && scenes.current.starts_with("Greymoor"),
+        ),
+        Split::GreymoorHalfwayArenaExit => should_split(
+            scenes.old.starts_with("Greymoor_04")
+                && !(is_discontinuity_scene(scenes.current)
+                    || mem.deref(&pd.health).is_ok_and(|h: i32| h == 0)
+                    || mem
+                        .read_string(&gm.entry_gate_name)
+                        .is_some_and(|e| e == "dreamGate")),
         ),
         Split::MoorwingTrans => should_split(
             ss.changed()
