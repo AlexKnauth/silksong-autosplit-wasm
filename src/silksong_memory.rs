@@ -14,6 +14,7 @@ use asr::{
     Address64, Process,
 };
 use bytemuck::CheckedBitPattern;
+use utf16_lit::utf16;
 
 // --------------------------------------------------------
 
@@ -972,6 +973,12 @@ pub fn find_collectable(
 ) -> Option<(i32, i32)> {
     const MAX_ITEM_ID_LENGTH: usize = 32;
 
+    // find_collectable may be called with empty
+    // if the only interest is in reelbugs
+    if item_utf16.is_empty() {
+        return None;
+    }
+
     let buf = &mut [0; MAX_ITEM_ID_LENGTH][..item_utf16.len()];
 
     let p_entries = mem.deref::<Address64, _>(&pd.collectables_entries).ok()?;
@@ -1022,6 +1029,48 @@ pub fn read_collectable(i: i32, mem: &Memory, pd: &PlayerDataPointers) -> Option
     mem.process
         .read(p_entries + COLLECTABLE_AMOUNT_OFFSET + COLLECTABLE_ENTRY_STRIDE * i)
         .ok()
+}
+
+pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
+    const MAX_ITEM_ID_LENGTH: usize = 32;
+
+    let p_entries = mem.deref::<Address64, _>(&pd.collectables_entries).ok()?;
+
+    let len_entries = mem.process.read::<i32>(p_entries + 0x18).ok()?;
+
+    if len_entries > 131 {
+        return None;
+    }
+
+    let mut reelbugs = 0;
+
+    for i in 0..len_entries {
+        let p_string: Address64 = mem
+            .process
+            .read(p_entries + COLLECTABLE_KEY_OFFSET + COLLECTABLE_ENTRY_STRIDE * i)
+            .ok()?;
+
+        let len_string = mem
+            .process
+            .read::<i32>(p_string + mem.string_list_offsets.string_len)
+            .ok()? as usize;
+
+        if len_string < 8 || len_string > MAX_ITEM_ID_LENGTH {
+            continue;
+        }
+
+        let buf = &mut [0; MAX_ITEM_ID_LENGTH][..len_string];
+
+        mem.process
+            .read_into_slice(p_string + mem.string_list_offsets.string_contents, buf)
+            .ok()?;
+
+        if buf.starts_with(&utf16!("Reelbug ")) && !buf.starts_with(&utf16!("Reelbug Memento")) {
+            reelbugs += 1;
+        }
+    }
+
+    Some(reelbugs)
 }
 
 // --------------------------------------------------------
