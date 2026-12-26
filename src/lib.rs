@@ -1102,12 +1102,12 @@ fn load_removal(settings: &Settings, state: &mut AutoSplitterState, e: &Env) {
             && ui_state != UI_STATE_CUTSCENE
             && !accepting_input
             && !state.mms_room_dupe)
-        || ((game_state == GAME_STATE_EXITING_LEVEL
-            && ui_state != UI_STATE_CUTSCENE
+        || (game_state == GAME_STATE_EXITING_LEVEL
             && (scene_load_null || !scene_load_wait_for_fade)
             && !is_inventory_open
-            && !state.mms_room_dupe)
-            || game_state == GAME_STATE_LOADING)
+            && !state.mms_room_dupe
+            && !(ui_state == UI_STATE_CUTSCENE && scene_name == "Opening_Sequence_Act3"))
+        || game_state == GAME_STATE_LOADING
         || (hero_transition_state == HERO_TRANSITION_STATE_WAITING_TO_ENTER_LEVEL
             && !is_inventory_open)
         || (ui_state != UI_STATE_PLAYING
