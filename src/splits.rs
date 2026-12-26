@@ -2203,6 +2203,26 @@ pub enum Split {
     ///
     /// Splits when player picks up the Lodestone
     Lodestone,
+    /// Reelbug 12 (Collectable)
+    ///
+    /// Splits when you catch 12 unique reelbugs
+    Reelbug12,
+    /// Reelbug 22 (Collectable)
+    ///
+    /// Splits when you catch 22 unique reelbugs
+    Reelbug22,
+    /// Reelbug 36 (Collectable)
+    ///
+    /// Splits when you catch 36 unique reelbugs
+    Reelbug36,
+    /// Reelbug 60 (Collectable)
+    ///
+    /// Splits when you catch 60 unique reelbugs
+    Reelbug60,
+    /// Reelbug (Obtain)
+    ///
+    /// Splits when obtaining a new unique reelbug
+    OnObtainReelbug,
     // endregion: Collectables
 }
 
@@ -4012,6 +4032,13 @@ pub fn continuous_splits(split: &Split, e: &Env, store: &mut Store) -> Option<Sp
             mem.deref(&pd.collected_pirate_lodestone)
                 .unwrap_or_default(),
         ),
+        Split::Reelbug12 => reached_up_to_split(12, store.get_reelbugs(e)),
+        Split::Reelbug22 => reached_up_to_split(22, store.get_reelbugs(e)),
+        Split::Reelbug36 => reached_up_to_split(12, store.get_reelbugs(e)),
+        Split::Reelbug60 => reached_up_to_split(60, store.get_reelbugs(e)),
+        Split::OnObtainReelbug => {
+            should_split(store.get_reelbugs_pair(e).is_some_and(|p| p.increased()))
+        }
         // endregion: Collectables
 
         // else
