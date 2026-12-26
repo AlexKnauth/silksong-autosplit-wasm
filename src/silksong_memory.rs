@@ -923,6 +923,10 @@ pub fn find_tool(tool_utf16: &[u16], mem: &Memory, pd: &PlayerDataPointers) -> O
     for i in 0..len_entries {
         let p_string: Address64 = mem.process.read(p_entries + 0x28 + 0x18 * i).ok()?;
 
+        if p_string.is_null() {
+            continue;
+        }
+
         let len_string: i32 = mem
             .process
             .read(p_string + mem.string_list_offsets.string_len)
@@ -995,6 +999,10 @@ pub fn find_collectable(
             .read(p_entries + COLLECTABLE_KEY_OFFSET + COLLECTABLE_ENTRY_STRIDE * i)
             .ok()?;
 
+        if p_string.is_null() {
+            continue;
+        }
+
         let len_string: i32 = mem
             .process
             .read(p_string + mem.string_list_offsets.string_len)
@@ -1049,6 +1057,10 @@ pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
             .process
             .read(p_entries + COLLECTABLE_KEY_OFFSET + COLLECTABLE_ENTRY_STRIDE * i)
             .ok()?;
+
+        if p_string.is_null() {
+            continue;
+        }
 
         let len_string = mem
             .process
