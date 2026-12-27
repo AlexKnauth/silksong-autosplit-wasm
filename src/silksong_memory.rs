@@ -1067,7 +1067,7 @@ pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
             .read::<i32>(p_string + mem.string_list_offsets.string_len)
             .ok()? as usize;
 
-        if len_string < 8 || len_string > MAX_ITEM_ID_LENGTH {
+        if !(8..=MAX_ITEM_ID_LENGTH).contains(&len_string) {
             continue;
         }
 
