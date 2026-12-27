@@ -6,13 +6,19 @@ use asr::{
     timer::TimerState,
     watcher::{Pair, Watcher},
 };
+use core::mem;
 
 #[cfg(feature = "split-index")]
 use crate::silksong_memory::get_timer_current_split_index;
 use crate::silksong_memory::{
-    find_collectable, find_tool, get_collectables_version, get_timer_state, get_tools_version,
-    read_collectable, read_tool, Env,
+    find_collectable, find_reelbugs, find_tool, get_collectables_version, get_timer_state,
+    get_tools_version, read_collectable, read_tool, Env,
 };
+
+/// Updates the pair with a new value that always exists, similar to Watcher update_infallible.
+fn update_pair<T>(pair: &mut Pair<T>, value: T) {
+    pair.old = mem::replace(&mut pair.current, value)
+}
 
 struct StoreValue<A: 'static> {
     watcher: Watcher<A>,
@@ -114,6 +120,7 @@ pub struct CollectableCache {
     i: i32,
     amount: Watcher<i32>,
     interested: bool,
+    reelbugs: Pair<Option<usize>>,
 }
 
 impl CollectableCache {
@@ -124,6 +131,10 @@ impl CollectableCache {
             i: -1,
             amount: Watcher::new(),
             interested: false,
+            reelbugs: Pair {
+                old: None,
+                current: None,
+            },
         }
     }
 
@@ -133,8 +144,11 @@ impl CollectableCache {
             self.version = None;
             self.i = -1;
             self.amount.pair = None;
+            self.reelbugs.old = None;
+            self.reelbugs.current = None;
         } else if self.version != new {
             self.version = new;
+            update_pair(&mut self.reelbugs, None);
             if let Some((i, amount)) = find_collectable(self.item, e.mem, e.pd) {
                 self.i = i;
                 self.amount.update_infallible(amount);
@@ -144,6 +158,8 @@ impl CollectableCache {
                 self.amount.update_infallible(0);
             }
         } else {
+            let current_reelbugs = self.reelbugs.current;
+            update_pair(&mut self.reelbugs, current_reelbugs);
             if !self.i.is_negative() {
                 self.amount.update(read_collectable(self.i, e.mem, e.pd));
             } else {
@@ -151,6 +167,23 @@ impl CollectableCache {
                 self.amount.update_infallible(0);
             }
         }
+    }
+
+    fn update_reelbugs(&mut self, e: &Env) {
+        let new = get_collectables_version(e.mem, e.pd);
+        if new.is_none() {
+            self.version = None;
+            self.i = -1;
+            self.amount.pair = None;
+            self.reelbugs.old = None;
+            self.reelbugs.current = None;
+        } else if self.version != new {
+            self.version = new;
+            update_pair(&mut self.reelbugs, find_reelbugs(e.mem, e.pd));
+        } else if self.reelbugs.current.is_none() {
+            self.reelbugs.current = find_reelbugs(e.mem, e.pd);
+        }
+        // else do nothing, reelbugs have already been found and the version hasn't changed since then
     }
 
     pub fn update_validity(&mut self, e: Option<&Env>) {
@@ -161,6 +194,8 @@ impl CollectableCache {
                 self.version = None;
                 self.i = -1;
                 self.amount.pair = None;
+                self.reelbugs.old = None;
+                self.reelbugs.current = None;
             }
         } else {
             self.amount.pair = None;
@@ -184,6 +219,24 @@ impl CollectableCache {
 
     pub fn get_amount(&mut self, item_utf16: &'static [u16], e: &Env) -> Option<i32> {
         Some(self.get_amount_pair(item_utf16, e)?.current)
+    }
+
+    pub fn get_reelbugs_pair(&mut self, e: &Env) -> Option<Pair<usize>> {
+        self.interested = true;
+        if self.reelbugs.current.is_none() {
+            self.update_reelbugs(e);
+        }
+        let current = self.reelbugs.current?;
+        let old = self.reelbugs.old.unwrap_or(current);
+        Some(Pair { old, current })
+    }
+
+    pub fn get_reelbugs(&mut self, e: &Env) -> Option<usize> {
+        self.interested = true;
+        if self.reelbugs.current.is_none() {
+            self.update_reelbugs(e);
+        }
+        self.reelbugs.current
     }
 }
 
@@ -248,6 +301,14 @@ impl Store {
         e: &Env,
     ) -> Option<&Pair<i32>> {
         self.collectables.get_amount_pair(item_utf16, e)
+    }
+
+    pub fn get_reelbugs(&mut self, e: &Env) -> Option<usize> {
+        self.collectables.get_reelbugs(e)
+    }
+
+    pub fn get_reelbugs_pair(&mut self, e: &Env) -> Option<Pair<usize>> {
+        self.collectables.get_reelbugs_pair(e)
     }
 
     pub fn get_bool_pair(&mut self, key: &str) -> Option<Pair<bool>> {
