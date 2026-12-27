@@ -128,6 +128,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Marrow Bell Shrine
     MarrowBell,
+    /// Marrow Bell Exit (Transition)
+    ///
+    /// Splits on any transition out of the Marrow Bell Shrine after ringing
+    MarrowBellExit,
     // endregion: Marrow
 
     // region: DeepDocks
@@ -155,6 +159,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Deep Docks Bell Shrine
     DeepDocksBell,
+    /// Deep Docks Bell Exit (Transition)
+    ///
+    /// Splits on any transition out of the Deep Docks Bell Shrine after ringing
+    DeepDocksBellExit,
     // endregion: DeepDocks
 
     // region: Wormways
@@ -244,6 +252,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Greymoor Bell Shrine
     GreymoorBell,
+    /// Greymoor Bell Exit (Transition)
+    ///
+    /// Splits on any transition out of the Greymoor Bell Shrine after ringing
+    GreymoorBellExit,
     /// Greymoor Halfway Arena (Mini Boss)
     ///
     /// Splits when completing the Arena to the left of Halfway Home in Greymoor
@@ -347,6 +359,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Shellwood Bell Shrine
     ShellwoodBell,
+    /// Shellwood Bell Exit (Transition)
+    ///
+    /// Splits on any transition out of the Shellwood Bell Shrine after ringing
+    ShellwoodBellExit,
     // endregion: Shellwood
 
     // region: Bellhart
@@ -370,6 +386,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Bellhart Bell Shrine
     BellhartBell,
+    /// Bellhart Bell Exit (Transition)
+    ///
+    /// Splits on any transition out of the Bellhart Bell Shrine after ringing
+    BellhartBellExit,
     // endregion: Bellhart
 
     // region: BlastedSteps
@@ -1762,6 +1782,10 @@ pub enum Split {
     ///
     /// Splits when ringing the Songclave Bell Shrine
     SongclaveBell,
+    /// Songclave Bell Exit (Transition)
+    ///
+    /// Splits on the transition out of the Songclave Bell Shrine after ringing
+    SongclaveBellExit,
     /// Skull Tyrant (Boss)
     ///
     /// Splits after defeating the Skull Tyrant
@@ -2343,6 +2367,10 @@ pub fn transition_splits(
                 && scenes.old == "Bone_05"
                 && scenes.current != "Memory_Silk_Heart_BellBeast",
         ),
+        Split::MarrowBellExit => should_split(
+            mem.deref(&pd.bell_shrine_bone_forest).unwrap_or_default()
+                && scenes.old == "Bellshrine",
+        ),
         // endregion: Marrow
 
         // region: DeepDocks
@@ -2362,6 +2390,10 @@ pub fn transition_splits(
         Split::Lace1Trans => {
             should_split(ss.changed() && mem.deref(&pd.defeated_lace1).unwrap_or_default())
         }
+        Split::DeepDocksBellExit => should_split(
+            mem.deref(&pd.bell_shrine_wilds).unwrap_or_default()
+                && scenes.old.starts_with("Bellshrine_05"),
+        ),
         // endregion: DeepDocks
 
         // region: Wormways
@@ -2400,6 +2432,10 @@ pub fn transition_splits(
         // region: Greymoor
         Split::EnterGreymoor => should_split(
             !scenes.old.starts_with("Greymoor") && scenes.current.starts_with("Greymoor"),
+        ),
+        Split::GreymoorBellExit => should_split(
+            mem.deref(&pd.bell_shrine_greymoor).unwrap_or_default()
+                && scenes.old.starts_with("Bellshrine_02"),
         ),
         Split::GreymoorHalfwayArenaExit => should_split(
             scenes.old.starts_with("Greymoor_04")
@@ -2443,6 +2479,10 @@ pub fn transition_splits(
                 || scenes.old == "Belltown_basement")
                 && scenes.current == "Belltown",
         ),
+        Split::BellhartBellExit => should_split(
+            mem.deref(&pd.bell_shrine_bellhart).unwrap_or_default()
+                && scenes.old.starts_with("Belltown_Shrine"),
+        ),
         // endregion: Bellhart
 
         // region: Shellwood
@@ -2454,6 +2494,10 @@ pub fn transition_splits(
         ),
         Split::EnterShellwood => should_split(
             !scenes.old.starts_with("Shellwood") && scenes.current.starts_with("Shellwood"),
+        ),
+        Split::ShellwoodBellExit => should_split(
+            mem.deref(&pd.bell_shrine_shellwood).unwrap_or_default()
+                && scenes.old.starts_with("Bellshrine_03"),
         ),
         // endregion: Shellwood
 
@@ -2829,6 +2873,10 @@ pub fn transition_splits(
         Split::ForebrothersTrans => {
             should_split(ss.changed() && mem.deref(&pd.defeated_dock_foremen).unwrap_or_default())
         }
+        Split::SongclaveBellExit => should_split(
+            mem.deref(&pd.bell_shrine_enclave).unwrap_or_default()
+                && scenes.old.starts_with("Bellshrine_Enclave"),
+        ),
         Split::SkullTyrant1Exit => {
             should_split(ss.changed() && mem.deref(&pd.skull_king_defeated).unwrap_or_default())
         }
