@@ -686,7 +686,7 @@ impl Memory<'_> {
         let mut found_module = false;
         let mut needed_retry = false;
         loop {
-            let module = mono::Module::wait_attach(process, mono::Version::V3).await;
+            let module = mono::Module::wait_attach_auto_detect(process).await;
             if !found_module {
                 found_module = true;
                 asr::print_message("Memory wait_attach: module get_default_image...");
@@ -695,9 +695,8 @@ impl Memory<'_> {
             for _ in 0..0x10 {
                 if let Some(image) = module.get_default_image(process) {
                     asr::print_message(&format!(
-                        "Memory wait_attach: got module and image, pointer_size = {:?}, Mono version = {:?}",
+                        "Memory wait_attach: got module and image, pointer_size = {:?}",
                         module.get_pointer_size(),
-                        module.get_version(),
                     ));
                     next_tick().await;
                     return Memory {
