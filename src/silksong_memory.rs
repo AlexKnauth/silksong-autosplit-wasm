@@ -988,10 +988,6 @@ pub fn find_collectable(
 
     let len_entries = mem.process.read::<i32>(p_entries + 0x18).ok()?;
 
-    if len_entries > 131 {
-        return None;
-    }
-
     for i in 0..len_entries {
         let p_string: Address64 = mem
             .process
@@ -1044,10 +1040,6 @@ pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
     let p_entries = mem.deref::<Address64, _>(&pd.collectables_entries).ok()?;
 
     let len_entries = mem.process.read::<i32>(p_entries + 0x18).ok()?;
-
-    if len_entries > 131 {
-        return None;
-    }
 
     let mut reelbugs = 0;
 
