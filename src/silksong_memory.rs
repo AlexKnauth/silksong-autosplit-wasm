@@ -1045,6 +1045,10 @@ pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
 
     let p_entries = mem.deref::<Address64, _>(&pd.collectables_entries).ok()?;
 
+    if p_entries.is_null() {
+        return Some(0);
+    }
+
     let len_entries = mem.process.read::<i32>(p_entries + 0x18).ok()?;
 
     let mut reelbugs = 0;
