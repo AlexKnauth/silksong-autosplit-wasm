@@ -743,6 +743,7 @@ async fn main() {
                 }
             })
             .await;
+        asr::print_message("Detached from a process.");
     }
 }
 

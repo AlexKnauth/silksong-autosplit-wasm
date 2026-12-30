@@ -141,8 +141,14 @@ impl StringListOffsets {
 
 // --------------------------------------------------------
 
+fn attach_process(name: &str) -> Option<Process> {
+    let process = Process::attach(name)?;
+    asr::print_message(&format!("Attached to a new process: {}", name));
+    Some(process)
+}
+
 pub fn attach_silksong() -> Option<Process> {
-    SILKSONG_NAMES.into_iter().find_map(Process::attach)
+    SILKSONG_NAMES.into_iter().find_map(attach_process)
 }
 
 pub fn is_menu(s: &str) -> bool {
