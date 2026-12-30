@@ -1037,6 +1037,8 @@ pub fn read_collectable(i: i32, mem: &Memory, pd: &PlayerDataPointers) -> Option
 pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
     const MAX_ITEM_ID_LENGTH: usize = 32;
 
+    asr::print_message(&format!("find_reelbugs: begin"));
+
     let p_entries = mem.deref::<Address64, _>(&pd.collectables_entries).ok()?;
 
     let len_entries = mem.process.read::<i32>(p_entries + 0x18).ok()?;
@@ -1044,19 +1046,28 @@ pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
     let mut reelbugs = 0;
 
     for i in 0..len_entries {
-        let p_string: Address64 = mem
+        let Some(p_string) = mem
             .process
-            .read(p_entries + COLLECTABLE_KEY_OFFSET + COLLECTABLE_ENTRY_STRIDE * i)
-            .ok()?;
+            .read::<Address64>(p_entries + COLLECTABLE_KEY_OFFSET + COLLECTABLE_ENTRY_STRIDE * i)
+            .ok()
+        else {
+            asr::print_message(&format!("find_reelbugs: failed reading p_string"));
+            continue;
+        };
 
         if p_string.is_null() {
             continue;
         }
 
-        let len_string = mem
+        let Some(len_string) = mem
             .process
             .read::<i32>(p_string + mem.string_list_offsets.string_len)
-            .ok()? as usize;
+            .ok()
+        else {
+            asr::print_message(&format!("find_reelbugs: failed reading string_len"));
+            continue;
+        };
+        let len_string = len_string as usize;
 
         if !(8..=MAX_ITEM_ID_LENGTH).contains(&len_string) {
             continue;
@@ -1064,14 +1075,21 @@ pub fn find_reelbugs(mem: &Memory, pd: &PlayerDataPointers) -> Option<usize> {
 
         let buf = &mut [0; MAX_ITEM_ID_LENGTH][..len_string];
 
-        mem.process
+        let Some(_) = mem
+            .process
             .read_into_slice(p_string + mem.string_list_offsets.string_contents, buf)
-            .ok()?;
+            .ok()
+        else {
+            asr::print_message(&format!("find_reelbugs: failed reading string_contents"));
+            continue;
+        };
 
         if buf.starts_with(&utf16!("Reelbug ")) && !buf.starts_with(&utf16!("Reelbug Memento")) {
             reelbugs += 1;
         }
     }
+
+    asr::print_message(&format!("find_reelbugs: {}", reelbugs));
 
     Some(reelbugs)
 }
