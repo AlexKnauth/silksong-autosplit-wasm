@@ -2441,7 +2441,22 @@ pub fn transition_splits(
 
         // region: FarFields
         Split::EnterFarFields => should_split(
-            !scenes.old.starts_with("Bone_East") && scenes.current.starts_with("Bone_East"),
+            scenes.current.starts_with("Bone_East")
+                && !starts_with_any(
+                    scenes.old,
+                    &["Bone_East", "Ant_Queen", "Memory", "Sprintmaster"],
+                )
+                && !starts_with_any(
+                    scenes.current,
+                    &[
+                        "Bone_East_01", // Upper Deep Docks Hub room outside Bellway
+                        "Bone_East_03", // Upper Deep Docks room below Sprint
+                        "Bone_East_04", // Upper Deep Docks rooms right of Sprint
+                        "Bone_East_05", // Upper Deep Docks Sprint
+                        "Bone_East_12", // Upper Deep Docks Lace Arena
+                        "Bone_East_13", // Lower-left Deep Docks Spool Fragment room
+                    ],
+                ),
         ),
         Split::DriftersCloakTrans => {
             should_split(ss.changed() && mem.deref(&pd.has_brolly).unwrap_or_default())
