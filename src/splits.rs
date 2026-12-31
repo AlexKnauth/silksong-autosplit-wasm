@@ -2451,7 +2451,11 @@ pub fn transition_splits(
 
         // region: Greymoor
         Split::EnterGreymoor => should_split(
-            !scenes.old.starts_with("Greymoor") && scenes.current.starts_with("Greymoor"),
+            scenes.current.starts_with("Greymoor")
+                && !starts_with_any(
+                    scenes.old,
+                    &["Greymoor", "Wisp_03", "Halfway", "Bellshrine", "Room"],
+                ),
         ),
         Split::GreymoorBellExit => should_split(
             mem.deref(&pd.bell_shrine_greymoor).unwrap_or_default()
