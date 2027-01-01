@@ -172,7 +172,7 @@ dependencies = [
 
 [[package]]
 name = "silksong-autosplit-wasm"
-version = "1.38.2"
+version = "1.38.3"
 dependencies = [
  "asr",
  "bytemuck",
