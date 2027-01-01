@@ -2532,7 +2532,11 @@ pub fn transition_splits(
             ss.changed() && mem.deref(&pd.defeated_sister_splinter).unwrap_or_default(),
         ),
         Split::EnterShellwood => should_split(
-            !scenes.old.starts_with("Shellwood") && scenes.current.starts_with("Shellwood"),
+            scenes.current.starts_with("Shellwood")
+                && !starts_with_any(
+                    scenes.old,
+                    &["Shell", "Bellshrine", "Room", "Belltown_Room_shellwood"],
+                ),
         ),
         Split::ShellwoodBellExit => should_split(
             mem.deref(&pd.bell_shrine_shellwood).unwrap_or_default()
